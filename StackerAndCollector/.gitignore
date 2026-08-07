@@ -1,0 +1,3 @@
+# Scratch space for the test suite (staged sandboxes, settings files).
+tests/tmp/*
+!tests/tmp/.gitkeep

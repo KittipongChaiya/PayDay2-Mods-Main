@@ -1,0 +1,25 @@
+{
+	"snc_menu_title": "Stacker And Collector",
+	"snc_menu_desc": "Carry more than one of every mission pickup.",
+
+	"snc_enabled_title": "Enabled",
+	"snc_enabled_desc": "Lift the one-per-slot limit on carriable mission items. Turning this off restores the vanilla equipment values immediately, without a restart.",
+
+	"snc_stack_cap_title": "Maximum Stack Size",
+	"snc_stack_cap_desc": "How many of a single item you may hold. The default of 100 is roughly ten times the largest stack the base game ever uses, and stays well inside the range the game's networking is known to carry safely. Raise it further only if you know you need to.",
+
+	"snc_unblock_repeat_pickups_title": "Allow Repeat Pickups",
+	"snc_unblock_repeat_pickups_desc": "Most mission items are limited by the pickup itself refusing to appear while you already hold one, rather than by a capacity. This lets those pickups offer themselves again, which is what makes items like the Cook Off ingredients and wood stack at all. Turning it off leaves the raised capacity in place but restores the vanilla gating -- which for most items means you are back to carrying one.",
+
+	"snc_respect_pickup_groups_title": "Keep Exclusive Item Groups",
+	"snc_respect_pickup_groups_desc": "Some heists let you hold only one item out of a group -- the Miami barcodes. That is mission design rather than a stack limit, so it is left alone by default. Turn this off to stack those too.",
+
+	"snc_include_cable_ties_title": "Include Cable Ties",
+	"snc_include_cable_ties_desc": "Cable ties are a skill-driven resource with their own HUD widget and their own sync path, so they are left vanilla by default. Turn this on to raise their limit as well.",
+
+	"snc_transfer_full_stack_title": "Transfer Full Stacks",
+	"snc_transfer_full_stack_desc": "When a player is taken into custody or leaves, the game hands their items to the rest of the crew but caps how many each teammate may receive. Turn this on to let a whole stack move at once. Nothing is lost either way -- the remainder returns with the player.",
+
+	"snc_log_level_title": "Log Level",
+	"snc_log_level_desc": "0 off, 1 errors, 2 warnings, 3 info, 4 debug. Debug lists every item patched and every one skipped."
+}

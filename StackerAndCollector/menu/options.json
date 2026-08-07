@@ -1,0 +1,79 @@
+{
+	"menu_id": "stacker_and_collector_options",
+	"parent_menu_id": "blt_options",
+	"title": "snc_menu_title",
+	"description": "snc_menu_desc",
+	"items": [
+		{
+			"type": "toggle",
+			"id": "snc_enabled",
+			"title": "snc_enabled_title",
+			"description": "snc_enabled_desc",
+			"callback": "snc_set_enabled",
+			"value": "enabled",
+			"default": true
+		},
+		{
+			"type": "slider",
+			"id": "snc_stack_cap",
+			"title": "snc_stack_cap_title",
+			"description": "snc_stack_cap_desc",
+			"callback": "snc_set_stack_cap",
+			"value": "stack_cap",
+			"min": 2,
+			"max": 999,
+			"step": 1,
+			"show_value": true,
+			"default": 100
+		},
+		{
+			"type": "toggle",
+			"id": "snc_unblock_repeat_pickups",
+			"title": "snc_unblock_repeat_pickups_title",
+			"description": "snc_unblock_repeat_pickups_desc",
+			"callback": "snc_set_unblock_repeat_pickups",
+			"value": "unblock_repeat_pickups",
+			"default": true
+		},
+		{
+			"type": "toggle",
+			"id": "snc_respect_pickup_groups",
+			"title": "snc_respect_pickup_groups_title",
+			"description": "snc_respect_pickup_groups_desc",
+			"callback": "snc_set_respect_pickup_groups",
+			"value": "respect_pickup_groups",
+			"default": true
+		},
+		{
+			"type": "toggle",
+			"id": "snc_include_cable_ties",
+			"title": "snc_include_cable_ties_title",
+			"description": "snc_include_cable_ties_desc",
+			"callback": "snc_set_include_cable_ties",
+			"value": "include_cable_ties",
+			"default": false
+		},
+		{
+			"type": "toggle",
+			"id": "snc_transfer_full_stack",
+			"title": "snc_transfer_full_stack_title",
+			"description": "snc_transfer_full_stack_desc",
+			"callback": "snc_set_transfer_full_stack",
+			"value": "transfer_full_stack",
+			"default": false
+		},
+		{
+			"type": "slider",
+			"id": "snc_log_level",
+			"title": "snc_log_level_title",
+			"description": "snc_log_level_desc",
+			"callback": "snc_set_log_level",
+			"value": "log_level",
+			"min": 0,
+			"max": 4,
+			"step": 1,
+			"show_value": true,
+			"default": 0
+		}
+	]
+}
