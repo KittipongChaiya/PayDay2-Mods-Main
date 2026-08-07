@@ -1,0 +1,16 @@
+{
+	"apda_menu_title": "All Perk Decks Active",
+	"apda_menu_desc": "Enable the upgrades of every perk deck at once. Your equipped deck and savegame are unaffected.",
+
+	"apda_enabled_title": "Enable All Perk Decks Active",
+	"apda_enabled_desc": "When on, the upgrades from every perk deck are applied on top of your equipped deck. When off, only your equipped deck is active (vanilla behavior).",
+
+	"apda_apply_in_multiplayer_title": "Apply in multiplayer lobbies",
+	"apda_apply_in_multiplayer_desc": "When on, upgrades are applied everywhere, including public lobbies. Note that perk decks grant team upgrades that also affect your crewmates. When off, upgrades apply only offline or while hosting a private lobby.",
+
+	"apda_verbose_logging_title": "Verbose logging",
+	"apda_verbose_logging_desc": "Write a detailed per-upgrade trace to the log. Useful for troubleshooting; leave off for normal play.",
+
+	"apda_reapply_title": "Re-apply now",
+	"apda_reapply_desc": "Manually re-apply all perk-deck upgrades. Normally automatic; use this only if something cleared the runtime upgrade state."
+}

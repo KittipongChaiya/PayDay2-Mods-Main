@@ -1,0 +1,15 @@
+{
+	"name": "All Perk Decks Active",
+	"description": "Internally enables the upgrades of every perk deck at once, while leaving the perk-deck UI and your savegame untouched (only your chosen deck still shows as equipped). Works by acquiring each deck's upgrades through the game's own UpgradesManager under a private identifier, so nothing is written to disk and no game files are edited. Deck list is discovered dynamically from tweak data, so new decks added by future updates are picked up automatically.",
+	"author": "Claude",
+	"contact": "",
+	"version": "1.0.0",
+	"blt_version": 2,
+	"priority": 10,
+	"hooks": [
+		{
+			"hook_id": "lib/managers/skilltreemanager",
+			"script_path": "lua/bootstrap.lua"
+		}
+	]
+}
