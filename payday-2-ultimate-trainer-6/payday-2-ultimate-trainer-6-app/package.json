@@ -1,0 +1,34 @@
+{
+  "name": "payday-2-ultimate-trainer-6-app",
+  "version": "6.3.3",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext .vue,.js,.jsx,.cjs,.mjs --fix --ignore-path .gitignore"
+  },
+  "dependencies": {
+    "@fortawesome/fontawesome-svg-core": "^6.4.0",
+    "@fortawesome/free-brands-svg-icons": "^6.4.0",
+    "@fortawesome/free-regular-svg-icons": "^6.4.0",
+    "@fortawesome/free-solid-svg-icons": "^6.4.0",
+    "@fortawesome/vue-fontawesome": "^3.0.3",
+    "bootstrap": "^5.3.0",
+    "bootswatch": "^5.3.0",
+    "pinia": "^2.1.3",
+    "simple-code-editor": "^2.0.8",
+    "uuid": "^9.0.0",
+    "vue": "^3.3.4",
+    "vue-github-button": "^3.1.0",
+    "vue-i18n": "^9.2.2",
+    "vue-markdown-render": "^2.0.1",
+    "vue-router": "^4.2.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^4.2.3",
+    "eslint": "^8.39.0",
+    "eslint-plugin-vue": "^9.11.0",
+    "vite": "^4.3.9"
+  }
+}
