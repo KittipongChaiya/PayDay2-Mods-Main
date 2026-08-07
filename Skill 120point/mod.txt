@@ -1,0 +1,12 @@
+{
+    "name" : "All Skills Unlocked",
+    "description" : "Automatically unlocks all skills as default upgrades.",
+    "author" : "Antigravity",
+    "version" : "1.0",
+    "hooks" : [
+        {
+            "hook_id" : "lib/tweak_data/skilltreetweakdata",
+            "script_path" : "allskill_v2.lua"
+        }
+    ]
+}
