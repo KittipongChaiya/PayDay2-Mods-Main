@@ -1,0 +1,830 @@
+{
+	"menu_id":	"auto_loot_bots_options",
+	"parent_menu_id":	"blt_options",
+	"title":	"alb_menu_title",
+	"description":	"alb_menu_desc",
+	"items": [
+  {
+  	"type":	"toggle",
+  	"id":	"alb_enabled",
+  	"title":	"alb_enabled_title",
+  	"description":	"alb_enabled_desc",
+  	"callback":	"alb_set_enabled",
+  	"value":	"enabled",
+  	"default": true
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_stealth_enabled",
+  	"title":	"alb_stealth_enabled_title",
+  	"description":	"alb_stealth_enabled_desc",
+  	"callback":	"alb_set_stealth_enabled",
+  	"value":	"stealth_enabled",
+  	"default": true
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_loud_enabled",
+  	"title":	"alb_loud_enabled_title",
+  	"description":	"alb_loud_enabled_desc",
+  	"callback":	"alb_set_loud_enabled",
+  	"value":	"loud_enabled",
+  	"default": true
+  },
+  {
+  	"type":	"divider",
+  	"id":	"alb_div_presets",
+  	"size": 16
+  },
+  {
+  	"type":	"button",
+  	"id":	"alb_preset_balanced",
+  	"title":	"alb_preset_balanced_title",
+  	"description":	"alb_preset_balanced_desc",
+  	"callback":	"alb_preset_balanced"
+  },
+  {
+  	"type":	"button",
+  	"id":	"alb_preset_aggressive",
+  	"title":	"alb_preset_aggressive_title",
+  	"description":	"alb_preset_aggressive_desc",
+  	"callback":	"alb_preset_aggressive"
+  },
+  {
+  	"type":	"button",
+  	"id":	"alb_preset_cautious",
+  	"title":	"alb_preset_cautious_title",
+  	"description":	"alb_preset_cautious_desc",
+  	"callback":	"alb_preset_cautious"
+  },
+  {
+  	"type":	"button",
+  	"id":	"alb_preset_stealth",
+  	"title":	"alb_preset_stealth_title",
+  	"description":	"alb_preset_stealth_desc",
+  	"callback":	"alb_preset_stealth"
+  },
+  {
+  	"type":	"button",
+  	"id":	"alb_preset_performance",
+  	"title":	"alb_preset_performance_title",
+  	"description":	"alb_preset_performance_desc",
+  	"callback":	"alb_preset_performance"
+  },
+  {
+  	"type":	"divider",
+  	"id":	"alb_div_behaviour",
+  	"size": 16
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_revive_priority",
+  	"title":	"alb_revive_priority_title",
+  	"description":	"alb_revive_priority_desc",
+  	"callback":	"alb_set_revive_priority",
+  	"value":	"revive_priority",
+  	"default": true
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_persistent_carry",
+  	"title":	"alb_persistent_carry_title",
+  	"description":	"alb_persistent_carry_desc",
+  	"callback":	"alb_set_persistent_carry",
+  	"value":	"persistent_carry",
+  	"default": false
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_respect_ai_carry",
+  	"title":	"alb_respect_ai_carry_title",
+  	"description":	"alb_respect_ai_carry_desc",
+  	"callback":	"alb_set_respect_ai_carry",
+  	"value":	"respect_ai_carry",
+  	"default": false
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_exclude_special_bags",
+  	"title":	"alb_exclude_special_bags_title",
+  	"description":	"alb_exclude_special_bags_desc",
+  	"callback":	"alb_set_exclude_special_bags",
+  	"value":	"exclude_special_bags",
+  	"default": true
+  },
+  {
+  	"type":	"slider",
+  	"id":	"alb_min_bag_value",
+  	"title":	"alb_min_bag_value_title",
+  	"description":	"alb_min_bag_value_desc",
+  	"callback":	"alb_set_min_bag_value",
+  	"value":	"min_bag_value",
+  	"min": 0,
+  	"max": 20000,
+  	"step": 500,
+  	"show_value": true,
+  	"default": 0
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_behavior_assist_combat",
+  	"title":	"alb_behavior_assist_combat_title",
+  	"description":	"alb_behavior_assist_combat_desc",
+  	"callback":	"alb_set_behavior_assist_combat",
+  	"value":	"behavior_assist_combat",
+  	"default": false
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_behavior_escort",
+  	"title":	"alb_behavior_escort_title",
+  	"description":	"alb_behavior_escort_desc",
+  	"callback":	"alb_set_behavior_escort",
+  	"value":	"behavior_escort",
+  	"default": false
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_behavior_clear_path",
+  	"title":	"alb_behavior_clear_path_title",
+  	"description":	"alb_behavior_clear_path_desc",
+  	"callback":	"alb_set_behavior_clear_path",
+  	"value":	"behavior_clear_path",
+  	"default": false
+  },
+  {
+  	"type":	"divider",
+  	"id":	"alb_div_v4_assist",
+  	"size": 16
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_threat_enabled",
+  	"title":	"alb_threat_enabled_title",
+  	"description":	"alb_threat_enabled_desc",
+  	"callback":	"alb_set_threat_enabled",
+  	"value":	"threat_enabled",
+  	"default": true
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_external_combat_ai",
+  	"title":	"alb_external_combat_ai_title",
+  	"description":	"alb_external_combat_ai_desc",
+  	"callback":	"alb_set_external_combat_ai",
+  	"value":	"external_combat_ai",
+  	"default": true
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_combat_suspend_logistics",
+  	"title":	"alb_combat_suspend_logistics_title",
+  	"description":	"alb_combat_suspend_logistics_desc",
+  	"callback":	"alb_set_combat_suspend_logistics",
+  	"value":	"combat_suspend_logistics",
+  	"default": true
+  },
+  {
+  	"type":	"slider",
+  	"id":	"alb_combat_suspend_danger",
+  	"title":	"alb_combat_suspend_danger_title",
+  	"description":	"alb_combat_suspend_danger_desc",
+  	"callback":	"alb_set_combat_suspend_danger",
+  	"value":	"combat_suspend_danger",
+  	"min": 0.5,
+  	"max": 10,
+  	"step": 0.5,
+  	"show_value": true,
+  	"default": 2.5
+  },
+  {
+  	"type":	"slider",
+  	"id":	"alb_combat_resume_delay",
+  	"title":	"alb_combat_resume_delay_title",
+  	"description":	"alb_combat_resume_delay_desc",
+  	"callback":	"alb_set_combat_resume_delay",
+  	"value":	"combat_resume_delay",
+  	"min": 0,
+  	"max": 10,
+  	"step": 0.5,
+  	"show_value": true,
+  	"default": 2
+  },
+  {
+  	"type":	"slider",
+  	"id":	"alb_combat_heartbeat_timeout",
+  	"title":	"alb_combat_heartbeat_timeout_title",
+  	"description":	"alb_combat_heartbeat_timeout_desc",
+  	"callback":	"alb_set_combat_heartbeat_timeout",
+  	"value":	"combat_heartbeat_timeout",
+  	"min": 2,
+  	"max": 30,
+  	"step": 1,
+  	"show_value": true,
+  	"default": 6
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_interaction_danger_pause",
+  	"title":	"alb_interaction_danger_pause_title",
+  	"description":	"alb_interaction_danger_pause_desc",
+  	"callback":	"alb_set_interaction_danger_pause",
+  	"value":	"interaction_danger_pause",
+  	"default": true
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_legacy_combat_assist",
+  	"title":	"alb_legacy_combat_assist_title",
+  	"description":	"alb_legacy_combat_assist_desc",
+  	"callback":	"alb_set_legacy_combat_assist",
+  	"value":	"legacy_combat_assist",
+  	"default": true
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_behavior_hold_cover",
+  	"title":	"alb_behavior_hold_cover_title",
+  	"description":	"alb_behavior_hold_cover_desc",
+  	"callback":	"alb_set_behavior_hold_cover",
+  	"value":	"behavior_hold_cover",
+  	"default": true
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_behavior_regroup",
+  	"title":	"alb_behavior_regroup_title",
+  	"description":	"alb_behavior_regroup_desc",
+  	"callback":	"alb_set_behavior_regroup",
+  	"value":	"behavior_regroup",
+  	"default": true
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_drill_management",
+  	"title":	"alb_drill_management_title",
+  	"description":	"alb_drill_management_desc",
+  	"callback":	"alb_set_drill_management",
+  	"value":	"drill_management",
+  	"default": false
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_ecm_management",
+  	"title":	"alb_ecm_management_title",
+  	"description":	"alb_ecm_management_desc",
+  	"callback":	"alb_set_ecm_management",
+  	"value":	"ecm_management",
+  	"default": false
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_enable_staging",
+  	"title":	"alb_enable_staging_title",
+  	"description":	"alb_enable_staging_desc",
+  	"callback":	"alb_set_enable_staging",
+  	"value":	"enable_staging",
+  	"default": false
+  },
+  {
+  	"type":	"divider",
+  	"id":	"alb_div_tuning",
+  	"size": 16
+  },
+  {
+  	"type":	"slider",
+  	"id":	"alb_max_looters",
+  	"title":	"alb_max_looters_title",
+  	"description":	"alb_max_looters_desc",
+  	"callback":	"alb_set_max_looters",
+  	"value":	"max_looters",
+  	"min": 0,
+  	"max": 4,
+  	"step": 1,
+  	"show_value": true,
+  	"default": 0
+  },
+  {
+  	"type":	"slider",
+  	"id":	"alb_scan_interval",
+  	"title":	"alb_scan_interval_title",
+  	"description":	"alb_scan_interval_desc",
+  	"callback":	"alb_set_scan_interval",
+  	"value":	"scan_interval",
+  	"min": 0.1,
+  	"max": 2.0,
+  	"step": 0.1,
+  	"show_value": true,
+  	"default": 0.4
+  },
+  {
+  	"type":	"slider",
+  	"id":	"alb_revive_range",
+  	"title":	"alb_revive_range_title",
+  	"description":	"alb_revive_range_desc",
+  	"callback":	"alb_set_revive_range",
+  	"value":	"revive_range",
+  	"min": 500,
+  	"max": 5000,
+  	"step": 250,
+  	"show_value": true,
+  	"default": 2500
+  },
+  {
+  	"type":	"divider",
+  	"id":	"alb_div_priorities",
+  	"size": 16
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_use_optimal_assignment",
+  	"title":	"alb_use_optimal_assignment_title",
+  	"description":	"alb_use_optimal_assignment_desc",
+  	"callback":	"alb_set_use_optimal_assignment",
+  	"value":	"use_optimal_assignment",
+  	"default": true
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_predictive_defer",
+  	"title":	"alb_predictive_defer_title",
+  	"description":	"alb_predictive_defer_desc",
+  	"callback":	"alb_set_predictive_defer",
+  	"value":	"predictive_defer",
+  	"default": true
+  },
+  {
+  	"type":	"slider",
+  	"id":	"alb_w_congestion",
+  	"title":	"alb_w_congestion_title",
+  	"description":	"alb_w_congestion_desc",
+  	"callback":	"alb_set_w_congestion",
+  	"value":	"w_congestion",
+  	"min": 0,
+  	"max": 3,
+  	"step": 0.1,
+  	"show_value": true,
+  	"default": 0.5
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_enable_relay",
+  	"title":	"alb_enable_relay_title",
+  	"description":	"alb_enable_relay_desc",
+  	"callback":	"alb_set_enable_relay",
+  	"value":	"enable_relay",
+  	"default": false
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_danger_avoidance",
+  	"title":	"alb_danger_avoidance_title",
+  	"description":	"alb_danger_avoidance_desc",
+  	"callback":	"alb_set_danger_avoidance",
+  	"value":	"danger_avoidance",
+  	"default": true
+  },
+  {
+  	"type":	"slider",
+  	"id":	"alb_w_value",
+  	"title":	"alb_w_value_title",
+  	"description":	"alb_w_value_desc",
+  	"callback":	"alb_set_w_value",
+  	"value":	"w_value",
+  	"min": 0,
+  	"max": 3,
+  	"step": 0.1,
+  	"show_value": true,
+  	"default": 0.6
+  },
+  {
+  	"type":	"slider",
+  	"id":	"alb_w_efficiency",
+  	"title":	"alb_w_efficiency_title",
+  	"description":	"alb_w_efficiency_desc",
+  	"callback":	"alb_set_w_efficiency",
+  	"value":	"w_efficiency",
+  	"min": 0,
+  	"max": 3,
+  	"step": 0.1,
+  	"show_value": true,
+  	"default": 0.6
+  },
+  {
+  	"type":	"slider",
+  	"id":	"alb_w_distance",
+  	"title":	"alb_w_distance_title",
+  	"description":	"alb_w_distance_desc",
+  	"callback":	"alb_set_w_distance",
+  	"value":	"w_distance",
+  	"min": 0,
+  	"max": 3,
+  	"step": 0.1,
+  	"show_value": true,
+  	"default": 1.0
+  },
+  {
+  	"type":	"slider",
+  	"id":	"alb_w_mission",
+  	"title":	"alb_w_mission_title",
+  	"description":	"alb_w_mission_desc",
+  	"callback":	"alb_set_w_mission",
+  	"value":	"w_mission",
+  	"min": 0,
+  	"max": 3,
+  	"step": 0.1,
+  	"show_value": true,
+  	"default": 1.5
+  },
+  {
+  	"type":	"slider",
+  	"id":	"alb_w_escape",
+  	"title":	"alb_w_escape_title",
+  	"description":	"alb_w_escape_desc",
+  	"callback":	"alb_set_w_escape",
+  	"value":	"w_escape",
+  	"min": 0,
+  	"max": 3,
+  	"step": 0.1,
+  	"show_value": true,
+  	"default": 0.8
+  },
+  {
+  	"type":	"slider",
+  	"id":	"alb_w_danger",
+  	"title":	"alb_w_danger_title",
+  	"description":	"alb_w_danger_desc",
+  	"callback":	"alb_set_w_danger",
+  	"value":	"w_danger",
+  	"min": 0,
+  	"max": 3,
+  	"step": 0.1,
+  	"show_value": true,
+  	"default": 1.0
+  },
+  {
+  	"type":	"divider",
+  	"id":	"alb_div_v5",
+  	"size": 16
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_human_behavior",
+  	"title":	"alb_human_behavior_title",
+  	"description":	"alb_human_behavior_desc",
+  	"callback":	"alb_set_human_behavior",
+  	"value":	"human_behavior",
+  	"default": false
+  },
+  {
+  	"type":	"slider",
+  	"id":	"alb_human_intensity",
+  	"title":	"alb_human_intensity_title",
+  	"description":	"alb_human_intensity_desc",
+  	"callback":	"alb_set_human_intensity",
+  	"value":	"human_intensity",
+  	"min": 0,
+  	"max": 100,
+  	"step": 5,
+  	"show_value": true,
+  	"default": 60
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_goal_arbitration",
+  	"title":	"alb_goal_arbitration_title",
+  	"description":	"alb_goal_arbitration_desc",
+  	"callback":	"alb_set_goal_arbitration",
+  	"value":	"goal_arbitration",
+  	"default": false
+  },
+  {
+  	"type":	"divider",
+  	"id":	"alb_div_v5_systems",
+  	"size": 8
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_interaction_fsm",
+  	"title":	"alb_interaction_fsm_title",
+  	"description":	"alb_interaction_fsm_desc",
+  	"callback":	"alb_set_interaction_fsm",
+  	"value":	"interaction_fsm",
+  	"default": true
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_autonomous_recovery",
+  	"title":	"alb_autonomous_recovery_title",
+  	"description":	"alb_autonomous_recovery_desc",
+  	"callback":	"alb_set_autonomous_recovery",
+  	"value":	"autonomous_recovery",
+  	"default": true
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_team_coordination",
+  	"title":	"alb_team_coordination_title",
+  	"description":	"alb_team_coordination_desc",
+  	"callback":	"alb_set_team_coordination",
+  	"value":	"team_coordination",
+  	"default": true
+  },
+  {
+  	"type":	"divider",
+  	"id":	"alb_div_v5_sensing",
+  	"size": 8
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_world_model",
+  	"title":	"alb_world_model_title",
+  	"description":	"alb_world_model_desc",
+  	"callback":	"alb_set_world_model",
+  	"value":	"world_model",
+  	"default": true
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_influence_map",
+  	"title":	"alb_influence_map_title",
+  	"description":	"alb_influence_map_desc",
+  	"callback":	"alb_set_influence_map",
+  	"value":	"influence_map",
+  	"default": true
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_intent_prediction",
+  	"title":	"alb_intent_prediction_title",
+  	"description":	"alb_intent_prediction_desc",
+  	"callback":	"alb_set_intent_prediction",
+  	"value":	"intent_prediction",
+  	"default": true
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_los_sampling",
+  	"title":	"alb_los_sampling_title",
+  	"description":	"alb_los_sampling_desc",
+  	"callback":	"alb_set_los_sampling",
+  	"value":	"los_sampling",
+  	"default": true
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_mission_planning",
+  	"title":	"alb_mission_planning_title",
+  	"description":	"alb_mission_planning_desc",
+  	"callback":	"alb_set_mission_planning",
+  	"value":	"mission_planning",
+  	"default": true
+  },
+  {
+  	"type":	"divider",
+  	"id":	"alb_div_diag",
+  	"size": 16
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_enable_profiler",
+  	"title":	"alb_enable_profiler_title",
+  	"description":	"alb_enable_profiler_desc",
+  	"callback":	"alb_set_enable_profiler",
+  	"value":	"enable_profiler",
+  	"default": false
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_debug_overlay",
+  	"title":	"alb_debug_overlay_title",
+  	"description":	"alb_debug_overlay_desc",
+  	"callback":	"alb_set_debug_overlay",
+  	"value":	"debug_overlay",
+  	"default": false
+  },
+  {
+  	"type":	"slider",
+  	"id":	"alb_log_level",
+  	"title":	"alb_log_level_title",
+  	"description":	"alb_log_level_desc",
+  	"callback":	"alb_set_log_level",
+  	"value":	"log_level",
+  	"min": 0,
+  	"max": 4,
+  	"step": 1,
+  	"show_value": true,
+  	"default": 3
+  },
+  {
+  	"type":	"divider",
+  	"id":	"alb_div_actions",
+  	"size": 16
+  },
+  {
+  	"type":	"button",
+  	"id":	"alb_reload_settings",
+  	"title":	"alb_reload_settings_title",
+  	"description":	"alb_reload_settings_desc",
+  	"callback":	"alb_reload_settings"
+  },
+  {
+  	"type":	"button",
+  	"id":	"alb_log_stats",
+  	"title":	"alb_log_stats_title",
+  	"description":	"alb_log_stats_desc",
+  	"callback":	"alb_log_stats"
+  },
+  {
+  	"type":	"button",
+  	"id":	"alb_self_test",
+  	"title":	"alb_self_test_title",
+  	"description":	"alb_self_test_desc",
+  	"callback":	"alb_self_test"
+  },
+  {
+  	"type":	"divider",
+  	"id":	"alb_div_diagnostics",
+  	"size": 16
+  },
+  {
+  	"type":	"divider",
+  	"id":	"alb_diagnostics_header",
+  	"title":	"alb_diagnostics_header_title",
+  	"description":	"alb_diagnostics_header_desc",
+  	"size": 24
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_log_to_file",
+  	"title":	"alb_log_to_file_title",
+  	"description":	"alb_log_to_file_desc",
+  	"callback":	"alb_set_log_to_file",
+  	"value":	"log_to_file",
+  	"default": false
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_log_json",
+  	"title":	"alb_log_json_title",
+  	"description":	"alb_log_json_desc",
+  	"callback":	"alb_set_log_json",
+  	"value":	"log_json",
+  	"default": false
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_log_color",
+  	"title":	"alb_log_color_title",
+  	"description":	"alb_log_color_desc",
+  	"callback":	"alb_set_log_color",
+  	"value":	"log_color",
+  	"default": false
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_log_ring",
+  	"title":	"alb_log_ring_title",
+  	"description":	"alb_log_ring_desc",
+  	"callback":	"alb_set_log_ring",
+  	"value":	"log_ring",
+  	"default": true
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_log_watchdog",
+  	"title":	"alb_log_watchdog_title",
+  	"description":	"alb_log_watchdog_desc",
+  	"callback":	"alb_set_log_watchdog",
+  	"value":	"log_watchdog",
+  	"default": true
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_log_metrics",
+  	"title":	"alb_log_metrics_title",
+  	"description":	"alb_log_metrics_desc",
+  	"callback":	"alb_set_log_metrics",
+  	"value":	"log_metrics",
+  	"default": false
+  },
+  {
+  	"type":	"slider",
+  	"id":	"alb_log_ring_size",
+  	"title":	"alb_log_ring_size_title",
+  	"description":	"alb_log_ring_size_desc",
+  	"callback":	"alb_set_log_ring_size",
+  	"value":	"log_ring_size",
+  	"min": 64,
+  	"max": 4096,
+  	"step": 64,
+  	"show_value": true
+  },
+  {
+  	"type":	"slider",
+  	"id":	"alb_log_file_max_kb",
+  	"title":	"alb_log_file_max_kb_title",
+  	"description":	"alb_log_file_max_kb_desc",
+  	"callback":	"alb_set_log_file_max_kb",
+  	"value":	"log_file_max_kb",
+  	"min": 64,
+  	"max": 4096,
+  	"step": 64,
+  	"show_value": true
+  },
+  {
+  	"type":	"slider",
+  	"id":	"alb_log_file_keep",
+  	"title":	"alb_log_file_keep_title",
+  	"description":	"alb_log_file_keep_desc",
+  	"callback":	"alb_set_log_file_keep",
+  	"value":	"log_file_keep",
+  	"min": 1,
+  	"max": 10,
+  	"step": 1,
+  	"show_value": true
+  },
+  {
+  	"type":	"divider",
+  	"id":	"alb_div_dumps",
+  	"size": 16
+  },
+  {
+  	"type":	"button",
+  	"id":	"alb_dump_all",
+  	"title":	"alb_dump_all_title",
+  	"description":	"alb_dump_all_desc",
+  	"callback":	"alb_dump_all"
+  },
+  {
+  	"type":	"button",
+  	"id":	"alb_dump_jobs",
+  	"title":	"alb_dump_jobs_title",
+  	"description":	"alb_dump_jobs_desc",
+  	"callback":	"alb_dump_jobs"
+  },
+  {
+  	"type":	"button",
+  	"id":	"alb_dump_reservations",
+  	"title":	"alb_dump_reservations_title",
+  	"description":	"alb_dump_reservations_desc",
+  	"callback":	"alb_dump_reservations"
+  },
+  {
+  	"type":	"button",
+  	"id":	"alb_dump_scheduler",
+  	"title":	"alb_dump_scheduler_title",
+  	"description":	"alb_dump_scheduler_desc",
+  	"callback":	"alb_dump_scheduler"
+  },
+  {
+  	"type":	"button",
+  	"id":	"alb_dump_bots",
+  	"title":	"alb_dump_bots_title",
+  	"description":	"alb_dump_bots_desc",
+  	"callback":	"alb_dump_bots"
+  },
+  {
+  	"type":	"button",
+  	"id":	"alb_dump_mission",
+  	"title":	"alb_dump_mission_title",
+  	"description":	"alb_dump_mission_desc",
+  	"callback":	"alb_dump_mission"
+  },
+  {
+  	"type":	"button",
+  	"id":	"alb_dump_nav",
+  	"title":	"alb_dump_nav_title",
+  	"description":	"alb_dump_nav_desc",
+  	"callback":	"alb_dump_nav"
+  },
+  {
+  	"type":	"button",
+  	"id":	"alb_dump_perf",
+  	"title":	"alb_dump_perf_title",
+  	"description":	"alb_dump_perf_desc",
+  	"callback":	"alb_dump_perf"
+  },
+  {
+  	"type":	"button",
+  	"id":	"alb_dump_watchdog",
+  	"title":	"alb_dump_watchdog_title",
+  	"description":	"alb_dump_watchdog_desc",
+  	"callback":	"alb_dump_watchdog"
+  },
+  {
+  	"type":	"button",
+  	"id":	"alb_dump_tail",
+  	"title":	"alb_dump_tail_title",
+  	"description":	"alb_dump_tail_desc",
+  	"callback":	"alb_dump_tail"
+  },
+  {
+  	"type":	"button",
+  	"id":	"alb_dump_help",
+  	"title":	"alb_dump_help_title",
+  	"description":	"alb_dump_help_desc",
+  	"callback":	"alb_dump_help"
+  }
+ ]
+}
