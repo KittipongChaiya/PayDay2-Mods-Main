@@ -1,0 +1,260 @@
+{
+  "menu_id": "enhanced_team_ai_loud_options",
+  "parent_menu_id": "blt_options",
+  "title": "etal_menu_title",
+  "description": "etal_menu_desc",
+  "items": [
+    {
+      "type": "divider",
+      "id": "etal_div_general",
+      "size": 16
+    },
+    {
+      "type": "toggle",
+      "id": "etal_enabled",
+      "title": "etal_enabled_title",
+      "description": "etal_enabled_desc",
+      "callback": "etal_set_enabled",
+      "value": "enabled",
+      "default": true
+    },
+    {
+      "type": "divider",
+      "id": "etal_div_behaviour",
+      "size": 16
+    },
+    {
+      "type": "toggle",
+      "id": "etal_targeting",
+      "title": "etal_targeting_title",
+      "description": "etal_targeting_desc",
+      "callback": "etal_set_targeting",
+      "value": "targeting",
+      "default": true
+    },
+    {
+      "type": "toggle",
+      "id": "etal_focus_fire",
+      "title": "etal_focus_fire_title",
+      "description": "etal_focus_fire_desc",
+      "callback": "etal_set_focus_fire",
+      "value": "focus_fire",
+      "default": true
+    },
+    {
+      "type": "toggle",
+      "id": "etal_special_priority",
+      "title": "etal_special_priority_title",
+      "description": "etal_special_priority_desc",
+      "callback": "etal_set_special_priority",
+      "value": "special_priority",
+      "default": true
+    },
+    {
+      "type": "toggle",
+      "id": "etal_suppression_awareness",
+      "title": "etal_suppression_awareness_title",
+      "description": "etal_suppression_awareness_desc",
+      "callback": "etal_set_suppression_awareness",
+      "value": "suppression_awareness",
+      "default": true
+    },
+    {
+      "type": "toggle",
+      "id": "etal_cover",
+      "title": "etal_cover_title",
+      "description": "etal_cover_desc",
+      "callback": "etal_set_cover",
+      "value": "cover",
+      "default": true
+    },
+    {
+      "type": "toggle",
+      "id": "etal_positioning",
+      "title": "etal_positioning_title",
+      "description": "etal_positioning_desc",
+      "callback": "etal_set_positioning",
+      "value": "positioning",
+      "default": true
+    },
+    {
+      "type": "toggle",
+      "id": "etal_flanking",
+      "title": "etal_flanking_title",
+      "description": "etal_flanking_desc",
+      "callback": "etal_set_flanking",
+      "value": "flanking",
+      "default": true
+    },
+    {
+      "type": "toggle",
+      "id": "etal_retreat",
+      "title": "etal_retreat_title",
+      "description": "etal_retreat_desc",
+      "callback": "etal_set_retreat",
+      "value": "retreat",
+      "default": true
+    },
+    {
+      "type": "toggle",
+      "id": "etal_player_protection",
+      "title": "etal_player_protection_title",
+      "description": "etal_player_protection_desc",
+      "callback": "etal_set_player_protection",
+      "value": "player_protection",
+      "default": true
+    },
+    {
+      "type": "divider",
+      "id": "etal_div_tuning",
+      "size": 16
+    },
+    {
+      "type": "slider",
+      "id": "etal_tick_interval",
+      "title": "etal_tick_interval_title",
+      "description": "etal_tick_interval_desc",
+      "callback": "etal_set_tick_interval",
+      "value": "tick_interval",
+      "default": 0.25,
+      "min": 0.1,
+      "max": 1,
+      "step": 0.05,
+      "show_value": true
+    },
+    {
+      "type": "slider",
+      "id": "etal_budget_ms",
+      "title": "etal_budget_ms_title",
+      "description": "etal_budget_ms_desc",
+      "callback": "etal_set_budget_ms",
+      "value": "budget_ms",
+      "default": 1,
+      "min": 0.25,
+      "max": 5,
+      "step": 0.25,
+      "show_value": true
+    },
+    {
+      "type": "slider",
+      "id": "etal_focus_switch_cooldown",
+      "title": "etal_focus_switch_cooldown_title",
+      "description": "etal_focus_switch_cooldown_desc",
+      "callback": "etal_set_focus_switch_cooldown",
+      "value": "focus_switch_cooldown",
+      "default": 0.8,
+      "min": 0,
+      "max": 3,
+      "step": 0.1,
+      "show_value": true
+    },
+    {
+      "type": "slider",
+      "id": "etal_focus_concentration",
+      "title": "etal_focus_concentration_title",
+      "description": "etal_focus_concentration_desc",
+      "callback": "etal_set_focus_concentration",
+      "value": "focus_concentration",
+      "default": 0.6,
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "show_value": true
+    },
+    {
+      "type": "slider",
+      "id": "etal_threat_horizon",
+      "title": "etal_threat_horizon_title",
+      "description": "etal_threat_horizon_desc",
+      "callback": "etal_set_threat_horizon",
+      "value": "threat_horizon",
+      "default": 2500,
+      "min": 500,
+      "max": 4000,
+      "step": 100,
+      "show_value": true
+    },
+    {
+      "type": "slider",
+      "id": "etal_max_threats",
+      "title": "etal_max_threats_title",
+      "description": "etal_max_threats_desc",
+      "callback": "etal_set_max_threats",
+      "value": "max_threats",
+      "default": 24,
+      "min": 4,
+      "max": 48,
+      "step": 1,
+      "show_value": true
+    },
+    {
+      "type": "slider",
+      "id": "etal_protect_radius",
+      "title": "etal_protect_radius_title",
+      "description": "etal_protect_radius_desc",
+      "callback": "etal_set_protect_radius",
+      "value": "protect_radius",
+      "default": 900,
+      "min": 200,
+      "max": 2000,
+      "step": 50,
+      "show_value": true
+    },
+    {
+      "type": "divider",
+      "id": "etal_div_debug",
+      "size": 16
+    },
+    {
+      "type": "slider",
+      "id": "etal_log_level",
+      "title": "etal_log_level_title",
+      "description": "etal_log_level_desc",
+      "callback": "etal_set_log_level",
+      "value": "log_level",
+      "default": 1,
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "show_value": true
+    },
+    {
+      "type": "divider",
+      "id": "etal_div_profiles",
+      "size": 16
+    },
+    {
+      "type": "button",
+      "id": "etal_profile_vanilla_plus",
+      "title": "etal_profile_vanilla_plus_title",
+      "description": "etal_profile_vanilla_plus_desc",
+      "callback": "etal_profile_vanilla_plus"
+    },
+    {
+      "type": "button",
+      "id": "etal_profile_balanced",
+      "title": "etal_profile_balanced_title",
+      "description": "etal_profile_balanced_desc",
+      "callback": "etal_profile_balanced"
+    },
+    {
+      "type": "button",
+      "id": "etal_profile_tactical",
+      "title": "etal_profile_tactical_title",
+      "description": "etal_profile_tactical_desc",
+      "callback": "etal_profile_tactical"
+    },
+    {
+      "type": "divider",
+      "id": "etal_div_tools",
+      "size": 16
+    },
+    {
+      "type": "button",
+      "id": "etal_report",
+      "title": "etal_report_title",
+      "description": "etal_report_desc",
+      "callback": "etal_report"
+    }
+  ]
+}

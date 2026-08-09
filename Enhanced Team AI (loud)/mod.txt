@@ -1,0 +1,19 @@
+{
+	"name": "Enhanced Team AI (loud)",
+	"description": "Better tactical decisions for your AI teammates, in loud only -- and provably nothing at all before the alarm. During stealth the mod does not merely idle: it never writes to a single engine function, so a stealth run is byte-for-byte vanilla. Once the alarm goes up, one plan is made for the whole crew instead of three bots each deciding alone. Enemies are ranked by how fast they can hurt you rather than by how close they are, so the Bulldozer walking through the door is dealt with before the patrolman standing next to it; fire is concentrated instead of three bots shooting three different cops; a bot does not throw away a half-fired burst to chase a marginally better target; whatever is shooting at the crew right now is answered first; enemies standing over a downed teammate or next to a player are cleared so the revive the game already offers can actually be taken; and a badly hurt bot gets behind something. No bot shoots faster, straighter or further than vanilla, sees anything it has not already detected, or gains any ability it did not have -- the mod only changes which of the things a bot can already do it chooses to do. Host only, no network traffic, safe with achievements and saves. Everything is on by default; each behaviour can be switched off on its own, and the mod sheds work and then switches itself off if it ever costs more of a frame than it is worth. Run EnhancedTeamAILoud.report() in the console, or use the button on the options page, to see what the crew has been told to do and -- if nothing -- exactly why.",
+	"author": "Claude",
+	"contact": "",
+	"version": "1.1.2",
+	"blt_version": 2,
+	"priority": 0,
+	"hooks": [
+		{
+			"hook_id": "lib/setups/gamesetup",
+			"script_path": "lua/boot.lua"
+		},
+		{
+			"hook_id": "lib/managers/menumanager",
+			"script_path": "lua/menu.lua"
+		}
+	]
+}
