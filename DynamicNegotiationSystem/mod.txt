@@ -1,0 +1,19 @@
+{
+	"name": "Dynamic Negotiation System",
+	"description": "Law enforcement exhausts hostage negotiation before escalating. A negotiation value is computed continuously from the hostage pool (civilians, police hostages and converted cops, weighted by unit type), how many of the crew are in custody, assault pressure, difficulty, heist progression and the AI director's own state -- and drives four vanilla levers: a longer stand-off before an assault begins, a longer control window before the next one, a softer committed assault force, and trading that continues under fire while leverage is high. Leverage saturates and is spent by each trade, so a large hostage pool extends negotiation without ever stalling a heist. Host-authoritative, deterministic, and fully constrained by existing gameplay systems: no custom netmessages, no save data, no spawn or mission changes, and an exact fall back to vanilla whenever negotiation is not possible.",
+	"author": "Claude",
+	"contact": "",
+	"version": "1.0.1",
+	"blt_version": 2,
+	"priority": 10,
+	"hooks": [
+		{
+			"hook_id": "lib/setups/gamesetup",
+			"script_path": "lua/boot.lua"
+		},
+		{
+			"hook_id": "lib/managers/menumanager",
+			"script_path": "lua/menu.lua"
+		}
+	]
+}

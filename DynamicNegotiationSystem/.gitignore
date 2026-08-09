@@ -1,0 +1,4 @@
+# Scratch directory the native test runner writes settings files into
+# (tests/run.py uses a temp dir instead, but `luajit tests/run_tests.lua` lands here).
+tests/tmp/*
+!tests/tmp/.gitkeep
