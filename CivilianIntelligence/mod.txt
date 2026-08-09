@@ -1,0 +1,23 @@
+{
+	"name": "Civilian Intelligence",
+	"description": "Civilians reason about what they have actually seen and heard. Each one carries a confidence that something is wrong, built from vanilla's own verified sightings, the alerts it received, and the distress of neighbours within earshot -- all of it decaying over time, so a false alarm wears off. A personality drawn from the mod's own seeded generator makes one civilian hesitate where another bolts. That judgement drives four bounded adjustments to decisions vanilla already makes: how long before panic sets in, how long before the police are called, when to run for an exit, and how readily a shout is obeyed. Explicitly fair: a civilian never acts sooner than vanilla would have and never learns anything it could not perceive -- no wallhacks, no omniscience, no impossible reaction times. No new alerts, netmessages, objectives, spawns or mission changes; host-authoritative, deterministic, and an exact fall back to vanilla whenever the mod is switched off or the game build is one it does not recognise.",
+	"author": "Claude",
+	"contact": "",
+	"version": "1.1.0",
+	"blt_version": 2,
+	"priority": 10,
+	"hooks": [
+		{
+			"hook_id": "lib/setups/gamesetup",
+			"script_path": "lua/boot.lua"
+		},
+		{
+			"hook_id": "lib/managers/menumanager",
+			"script_path": "lua/menu.lua"
+		},
+		{
+			"hook_id": "lib/units/civilians/civilianbrain",
+			"script_path": "lua/attach_civilian.lua"
+		}
+	]
+}

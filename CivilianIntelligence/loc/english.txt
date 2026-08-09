@@ -1,0 +1,57 @@
+{
+	"ci_menu_title": "Civilian Intelligence",
+	"ci_menu_desc": "Civilians reason about what they have actually seen and heard, and differ from one another in how they react to it. A civilian never acts sooner than vanilla would have, and never learns anything it could not perceive.",
+
+	"ci_enabled_title": "Enable Civilian Intelligence",
+	"ci_enabled_desc": "Master switch. When off, civilians behave exactly as vanilla immediately -- the mod stops observing and stops adjusting anything. Only the host's setting matters.",
+
+	"ci_profile_title": "Behaviour Profile",
+	"ci_profile_desc": "0 Vanilla+, 1 Realistic, 2 Cinematic. Moving this applies a coherent set of values to every option below; you can then adjust any of them individually. Vanilla+ keeps timing within about a second of vanilla and only varies personality. Cinematic spreads panic hard and lets personality show most.",
+
+	"ci_variation_title": "Personality Variation",
+	"ci_variation_desc": "How much civilians differ from one another. At 0 every civilian is identical and behaves like the average, which is as close to vanilla as the mod gets while still running. Personality is drawn per heist, so the same heist always produces the same people.",
+
+	"ci_gain_sight_title": "Worth Of Seeing It Yourself",
+	"ci_gain_sight_desc": "How much confidence a civilian gains from actually seeing something frightening. Only counts sightings the game itself verified with a line of sight check -- a civilian never reacts to someone they have not seen.",
+
+	"ci_gain_gunfire_title": "Worth Of Hearing Violence",
+	"ci_gain_gunfire_desc": "How much confidence a civilian gains from a shot, blast or fire they heard. Uses the game's own alert system, so range, walls and audibility are already accounted for.",
+
+
+	"ci_gain_distress_title": "Worth Of A Neighbour's Panic",
+	"ci_gain_distress_desc": "How much confidence a civilian gains from hearing another civilian panic. Deliberately the lowest: second-hand evidence says somebody else believes something, which is worth less than seeing it.",
+
+	"ci_half_life_s_title": "Memory Half-Life",
+	"ci_half_life_s_desc": "Seconds for a civilian's belief to fade by half. Lower values make civilians calm down quickly after a false alarm; higher values leave them primed for longer. Costs nothing to raise -- memory is only evaluated when something happens.",
+
+	"ci_report_threshold_title": "Certainty To Act",
+	"ci_report_threshold_desc": "The confidence at which a civilian stops hesitating entirely and acts on the game's own schedule. Below it they pause; at or above it the mod adds nothing at all. Lowering this makes the mod affect fewer civilians.",
+
+	"ci_react_delay_max_s_title": "Maximum Panic Hesitation",
+	"ci_react_delay_max_s_desc": "The longest a civilian who is unsure will pause before panicking. Applied only below the certainty threshold, and only ever added -- a civilian never panics sooner than vanilla. Set to 0 to disable this lever.",
+
+	"ci_report_delay_max_s_title": "Maximum Reporting Hesitation",
+	"ci_report_delay_max_s_desc": "The longest an unsure civilian will hesitate before calling the police. This is the one setting that measurably favours the player in stealth, so it is capped and applies only to civilians who genuinely have not seen much. Set to 0 to disable this lever.",
+
+	"ci_social_weight_title": "Weight Of Nearby Panic",
+	"ci_social_weight_desc": "How strongly a panicking neighbour raises a civilian's own confidence. This is how panic spreads through a room. At 0 civilians ignore each other entirely. No new alerts are ever created -- it uses the distress calls the game already makes.",
+
+	"ci_social_cap_title": "Crowd Saturation",
+	"ci_social_cap_desc": "How many panicking neighbours count as half of the maximum social effect. Lower values make a crowd convincing sooner; higher values require most of a room. Stops a crowd talking itself into a certainty no individual earned.",
+
+
+	"ci_evac_delay_spread_s_title": "Evacuation Timing Spread",
+	"ci_evac_delay_spread_s_desc": "How much earlier or later than vanilla an individual civilian runs for an exit. The spread is symmetric, so the average civilian leaves at exactly the vanilla time and the number available as hostages is unchanged. Set to 0 for vanilla timing.",
+
+	"ci_compliance_spread_title": "Compliance Variation",
+	"ci_compliance_spread_desc": "How much personality and fear change how readily a shout is obeyed. At 0 every civilian complies exactly as vanilla does, on the first shout. Raising it means some civilians need a second shout while frightened ones drop faster.",
+
+	"ci_max_shouts_to_comply_title": "Shouts That Always Work",
+	"ci_max_shouts_to_comply_desc": "A hard ceiling: however defiant a civilian is, this many shouts always makes them comply. This is a guarantee, not a tendency -- no combination of personality or settings can exceed it.",
+
+	"ci_max_events_per_frame_title": "Performance Budget",
+	"ci_max_events_per_frame_desc": "How many civilians the mod will think about in a single frame. Above this it falls back to vanilla for the rest of that frame, which bounds the worst case when an explosion alerts a whole room at once. Lower it if you see stutter in crowded heists.",
+
+	"ci_log_level_title": "Debug Logging",
+	"ci_log_level_desc": "0 off, 1 errors, 2 warnings, 3 info, 4 debug. Off by default. Raise this only when investigating a problem -- level 4 writes a line for every civilian event."
+}
