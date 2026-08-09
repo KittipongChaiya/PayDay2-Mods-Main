@@ -1,0 +1,54 @@
+{
+	"epa_menu_title": "Enhanced Police AI (Loud)",
+	"epa_menu_desc": "Police fight as a coordinated force during an active assault. This makes the game harder on purpose -- it changes movement, timing and coordination only, never health, damage or spawn counts. Dormant in stealth and between assaults.",
+
+	"epa_set_enabled": "Enable Enhanced Police AI",
+	"epa_set_enabled_desc": "Master switch. Off restores exactly vanilla police behaviour, with no hooks doing any work.",
+
+	"epa_set_preset": "Tactical Preset",
+	"epa_set_preset_desc": "How hard the police press a coordinated assault. Changing an individual dial below switches this to Custom.",
+
+	"epa_preset_restrained": "Restrained",
+	"epa_preset_tactical": "Tactical (default)",
+	"epa_preset_relentless": "Relentless",
+	"epa_preset_custom": "Custom",
+
+	"epa_set_coordination": "Squad Coordination",
+	"epa_set_coordination_desc": "Squads are given complementary jobs each cycle: one element holds the crew in contact while another moves on a covered approach.",
+
+	"epa_set_suppression": "Suppression",
+	"epa_set_suppression_desc": "Smoke and flashbangs are timed to precede an entry, and the fixing element provides covering fire while another moves.",
+
+	"epa_set_breaching": "Breaching",
+	"epa_set_breaching_desc": "Obstructed entries are given to a charge-capable squad with the grenade window opened, while another element holds the exit.",
+
+	"epa_set_regroup": "Tactical Withdrawal",
+	"epa_set_regroup_desc": "A squad shot below its strength threshold withdraws through the game's own retire path instead of feeding a grinder.",
+
+	"epa_set_pacing": "Assault Pacing",
+	"epa_set_pacing_desc": "Converging manoeuvres commit inside a shared window, so a flanking element arrives with the frontal push rather than trickling in.",
+
+	"epa_set_aggression": "Aggression",
+	"epa_set_aggression_desc": "How readily a squad commits to a move once its supporting conditions are met.",
+
+	"epa_set_retire_strength_ratio": "Withdrawal Threshold",
+	"epa_set_retire_strength_ratio_desc": "The fraction of its original strength below which a squad withdraws instead of pressing on.",
+
+	"epa_log_off": "Off",
+	"epa_log_error": "Errors only",
+	"epa_log_warn": "Warnings",
+	"epa_log_info": "Info",
+	"epa_log_debug": "Debug (one line per AI cycle)",
+
+	"epa_set_log_level": "Debug Logging",
+	"epa_set_log_level_desc": "Writes the mod's decisions to the game log. Off by default; Debug prints one plan line per AI cycle.",
+
+	"epa_set_budget_groups": "Budget: Squads",
+	"epa_set_budget_groups_desc": "The most squads analysed in one AI cycle. Beyond this the cycle stands down to vanilla behaviour for that tick.",
+
+	"epa_set_budget_criminals": "Budget: Crew",
+	"epa_set_budget_criminals_desc": "The most crew members scored in one AI cycle.",
+
+	"epa_set_budget_areas": "Budget: Areas",
+	"epa_set_budget_areas_desc": "The most navigation areas examined in one AI cycle."
+}

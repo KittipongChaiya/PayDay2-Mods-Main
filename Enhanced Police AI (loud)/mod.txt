@@ -1,0 +1,23 @@
+{
+	"name": "Enhanced Police AI (Loud)",
+	"description": "Law enforcement fights as a coordinated force once the shooting starts. During an active assault -- and only then -- every squad is assessed each AI cycle and given a job: a fixing element holds the crew in contact while chosen assault elements are released to close, breachers force entries that have stalled, grenades are timed to precede an entry rather than trail it, and squads shot to pieces withdraw through the game's own retire path instead of feeding a grinder. Pressure focuses on whichever crew member is isolated, exposed and not already being engaged. Completely dormant outside an active assault -- stealth, anticipation, control, regroup, fade and negotiation are untouched, and clients run nothing. It changes movement, timing and coordination only: no spawn counts, no force pool, no phase durations, no health, damage or accuracy, and no writes to tweak data. Five chaining SuperBLT hooks, no replaced vanilla functions, no per-frame work, no netmessages and no save data. Presets, per-subsystem toggles and debug logging included. It makes the game harder by making the police coordinate.",
+	"author": "Claude",
+	"contact": "",
+	"version": "1.0.0",
+	"blt_version": 2,
+	"priority": 10,
+	"hooks": [
+		{
+			"hook_id": "lib/setups/gamesetup",
+			"script_path": "lua/boot.lua"
+		},
+		{
+			"hook_id": "lib/managers/menumanager",
+			"script_path": "lua/menu.lua"
+		},
+		{
+			"hook_id": "lib/managers/group_ai_states/groupaistatebesiege",
+			"script_path": "lua/install.lua"
+		}
+	]
+}

@@ -1,0 +1,153 @@
+{
+	"menu_id": "epa_options",
+	"parent_menu_id": "blt_options",
+	"title": "epa_menu_title",
+	"description": "epa_menu_desc",
+	"back_callback": "epa_menu_closed",
+	"items": [
+		{
+			"type": "toggle",
+			"id": "enabled",
+			"title": "epa_set_enabled",
+			"description": "epa_set_enabled_desc",
+			"callback": "epa_toggle",
+			"value": true
+		},
+		{
+			"type": "multiple_choice",
+			"id": "preset",
+			"title": "epa_set_preset",
+			"description": "epa_set_preset_desc",
+			"callback": "epa_choice",
+			"items": [
+				"epa_preset_restrained",
+				"epa_preset_tactical",
+				"epa_preset_relentless",
+				"epa_preset_custom"
+			],
+			"value": 2
+		},
+		{
+			"type": "divider",
+			"size": 16
+		},
+		{
+			"type": "toggle",
+			"id": "coordination",
+			"title": "epa_set_coordination",
+			"description": "epa_set_coordination_desc",
+			"callback": "epa_toggle",
+			"value": true
+		},
+		{
+			"type": "toggle",
+			"id": "suppression",
+			"title": "epa_set_suppression",
+			"description": "epa_set_suppression_desc",
+			"callback": "epa_toggle",
+			"value": true
+		},
+		{
+			"type": "toggle",
+			"id": "breaching",
+			"title": "epa_set_breaching",
+			"description": "epa_set_breaching_desc",
+			"callback": "epa_toggle",
+			"value": true
+		},
+		{
+			"type": "toggle",
+			"id": "regroup",
+			"title": "epa_set_regroup",
+			"description": "epa_set_regroup_desc",
+			"callback": "epa_toggle",
+			"value": true
+		},
+		{
+			"type": "toggle",
+			"id": "pacing",
+			"title": "epa_set_pacing",
+			"description": "epa_set_pacing_desc",
+			"callback": "epa_toggle",
+			"value": true
+		},
+		{
+			"type": "divider",
+			"size": 16
+		},
+		{
+			"type": "slider",
+			"id": "aggression",
+			"title": "epa_set_aggression",
+			"description": "epa_set_aggression_desc",
+			"callback": "epa_slider",
+			"min": 0,
+			"max": 1,
+			"step": 0.05,
+			"value": 0.7
+		},
+		{
+			"type": "slider",
+			"id": "retire_strength_ratio",
+			"title": "epa_set_retire_strength_ratio",
+			"description": "epa_set_retire_strength_ratio_desc",
+			"callback": "epa_slider",
+			"min": 0,
+			"max": 0.9,
+			"step": 0.02,
+			"value": 0.34
+		},
+		{
+			"type": "divider",
+			"size": 16
+		},
+		{
+			"type": "multiple_choice",
+			"id": "log_level",
+			"title": "epa_set_log_level",
+			"description": "epa_set_log_level_desc",
+			"callback": "epa_choice",
+			"items": [
+				"epa_log_off",
+				"epa_log_error",
+				"epa_log_warn",
+				"epa_log_info",
+				"epa_log_debug"
+			],
+			"value": 1
+		},
+		{
+			"type": "slider",
+			"id": "budget_groups",
+			"title": "epa_set_budget_groups",
+			"description": "epa_set_budget_groups_desc",
+			"callback": "epa_slider",
+			"min": 4,
+			"max": 64,
+			"step": 4,
+			"value": 24
+		},
+		{
+			"type": "slider",
+			"id": "budget_criminals",
+			"title": "epa_set_budget_criminals",
+			"description": "epa_set_budget_criminals_desc",
+			"callback": "epa_slider",
+			"min": 1,
+			"max": 16,
+			"step": 1,
+			"value": 8
+		},
+		{
+			"type": "slider",
+			"id": "budget_areas",
+			"title": "epa_set_budget_areas",
+			"description": "epa_set_budget_areas_desc",
+			"callback": "epa_slider",
+			"min": 8,
+			"max": 256,
+			"step": 8,
+			"value": 48
+		}
+	]
+}
