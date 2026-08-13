@@ -168,6 +168,46 @@
   },
   {
   	"type":	"toggle",
+  	"id":	"alb_combat_brain_enabled",
+  	"title":	"alb_combat_brain_enabled_title",
+  	"description":	"alb_combat_brain_enabled_desc",
+  	"callback":	"alb_set_combat_brain_enabled",
+  	"value":	"combat_brain_enabled",
+  	"default": true
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_targeting_focus_fire",
+  	"title":	"alb_targeting_focus_fire_title",
+  	"description":	"alb_targeting_focus_fire_desc",
+  	"callback":	"alb_set_targeting_focus_fire",
+  	"value":	"targeting_focus_fire",
+  	"default": true
+  },
+  {
+  	"type":	"toggle",
+  	"id":	"alb_behavior_combat_position",
+  	"title":	"alb_behavior_combat_position_title",
+  	"description":	"alb_behavior_combat_position_desc",
+  	"callback":	"alb_set_behavior_combat_position",
+  	"value":	"behavior_combat_position",
+  	"default": true
+  },
+  {
+  	"type":	"slider",
+  	"id":	"alb_combat_brain_range",
+  	"title":	"alb_combat_brain_range_title",
+  	"description":	"alb_combat_brain_range_desc",
+  	"callback":	"alb_set_combat_brain_range",
+  	"value":	"combat_brain_range",
+  	"min": 1000,
+  	"max": 6000,
+  	"step": 250,
+  	"show_value": true,
+  	"default": 3000
+  },
+  {
+  	"type":	"toggle",
   	"id":	"alb_external_combat_ai",
   	"title":	"alb_external_combat_ai_title",
   	"description":	"alb_external_combat_ai_desc",

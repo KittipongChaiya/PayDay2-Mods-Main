@@ -90,6 +90,12 @@ Hooks:Add("MenuManagerInitialize", "AutoLootBots_MenuInit", function(menu_manage
 	MenuCallbackHandler.alb_set_interaction_danger_pause = on_toggle("interaction_danger_pause")
 	MenuCallbackHandler.alb_set_legacy_combat_assist = on_toggle("legacy_combat_assist")
 
+	-- v5.8: the Crew Combat Brain
+	MenuCallbackHandler.alb_set_combat_brain_enabled = on_toggle("combat_brain_enabled")
+	MenuCallbackHandler.alb_set_targeting_focus_fire = on_toggle("targeting_focus_fire")
+	MenuCallbackHandler.alb_set_behavior_combat_position = on_toggle("behavior_combat_position")
+	MenuCallbackHandler.alb_set_combat_brain_range = on_number("combat_brain_range")
+
 	-- v4: threat assessment + combat assistance
 	MenuCallbackHandler.alb_set_threat_enabled = on_toggle("threat_enabled")
 	MenuCallbackHandler.alb_set_behavior_hold_cover = on_toggle("behavior_hold_cover")
