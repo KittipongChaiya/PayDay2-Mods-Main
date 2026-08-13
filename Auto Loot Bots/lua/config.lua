@@ -197,6 +197,12 @@ ALB.C = {
 	ecm_max_active = 2,             -- never keep more than this many jammers up at once
 	ecm_renew_lead = 5,             -- place the next ECM this long before coverage lapses
 	ecm_duration = 20,              -- assumed jammer lifetime (s) for chain scheduling
+
+	-- v5.8: Crew Combat Brain tuning
+	combat_focus_hysteresis = 1.3,      -- margin a rival must beat to steal focus
+	combat_position_ring = 800,         -- candidate firing-position radius (cm)
+	combat_position_danger_limit = 2.0, -- never elect a spot hotter than this
+	combat_position_utility = 35,       -- cap: below hold_cover (45), above regroup (25)
 }
 
 -- User-facing defaults. Keys here define the full, valid settings surface;
@@ -250,6 +256,14 @@ ALB.DEFAULTS = {
 	                                -- the switch that flips to off in a later
 	                                -- version, ahead of removal. See
 	                                -- docs/MIGRATION-v5.7.md
+
+	-- v5.8: the Crew Combat Brain --------------------------------------------
+	-- First-party combat tactics, served as the built-in default provider. An
+	-- external combat-AI mod that registers still takes whatever it claims.
+	combat_brain_enabled = true,     -- master switch for the built-in combat brain
+	targeting_focus_fire = true,     -- crew concentrates fire on one elected target
+	behavior_combat_position = true, -- bots take firing positions during a fight
+	combat_brain_range = 3000,       -- focus/positioning engagement range (cm)
 
 	-- v5: perception. The world model only READS the mission and publishes one
 	-- fused snapshot, so it changes no behaviour on its own and is on by default.
