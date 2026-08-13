@@ -80,3 +80,58 @@ T.test("scoring never raises on a malformed row", function()
 	end)
 	T.truthy(ok, "malformed rows must degrade, not raise")
 end)
+
+T.test("pick() prefers the focus only when it is a live combat-ready attention", function()
+	local TG = load()
+	local opts = { react_combat = 4, range = 3000 }
+	local focus = { u_key = "F", identified = true, reaction = 5, dist = 1000 }
+	T.eq(TG.pick("V", focus, opts), "focus")
+	T.eq(TG.pick("V", nil, opts), "vanilla")
+	T.eq(TG.pick("V", { u_key = "F", identified = false, reaction = 5, dist = 1000 }, opts),
+		"vanilla")
+	T.eq(TG.pick("V", { u_key = "F", identified = true, reaction = 2, dist = 1000 }, opts),
+		"vanilla")
+	T.eq(TG.pick("V", { u_key = "F", identified = true, reaction = 5, dist = 9000 }, opts),
+		"vanilla")
+end)
+
+T.test("install() declines gracefully when the engine class is absent", function()
+	local TG = load()
+	_G.TeamAILogicIdle = nil
+	T.falsy(TG.install(), "no class, no hook, no error")
+end)
+
+T.test("the installed wrapper swaps the vanilla pick for the focus target", function()
+	local TG = load()
+	local ALB = _G.AutoLootBots
+
+	-- A stand-in class with a vanilla selection that always picks V.
+	local att_V = { u_key = "V", identified = true, reaction = 5 }
+	local att_F = { u_key = "F", identified = true, reaction = 5,
+		m_pos = _G.Vector3(0, 0, 0) }
+	_G.TeamAILogicIdle = {
+		_get_priority_attention = function(_data, _objects) return att_V, 3, 5 end,
+	}
+	_G.AIAttentionObject = { REACT_COMBAT = 4 }
+
+	-- A stand-in brain that focuses F.
+	ALB.combat_brain = {
+		targeting_active = function() return true end,
+		focus_u_key = function() return "F" end,
+	}
+	ALB.settings = ALB.settings or {}
+	ALB.settings.combat_brain_range = 3000
+
+	T.truthy(TG.install(), "the hook must install against the stand-in class")
+	local data = { m_pos = _G.Vector3(0, 0, 0) }
+	local best = _G.TeamAILogicIdle._get_priority_attention(data, { F = att_F, V = att_V })
+	T.eq(best, att_F, "the crew focus must win the attention contest")
+
+	-- With the brain inactive the wrapper is transparent.
+	ALB.combat_brain.targeting_active = function() return false end
+	best = _G.TeamAILogicIdle._get_priority_attention(data, { F = att_F, V = att_V })
+	T.eq(best, att_V, "an inactive brain must change nothing")
+
+	_G.TeamAILogicIdle = nil
+	_G.AIAttentionObject = nil
+end)
