@@ -15,12 +15,13 @@
 --     is not a general extension host, and a closed list is what keeps that true
 --     when the next good idea arrives.
 --
--- WHAT AUTO LOOT BOTS MAY SERVE. Of the capabilities below, exactly four are ones
--- this mod can perform itself, and two of those are deprecated. Everything else it
--- has never done and will not start doing: there is no target selection here, no
--- suppression, no flanking, no combat planning. A capability nobody owns falls to
--- the built-in provider ONLY if the built-in provider can serve it; otherwise it
--- is simply unserved, which is the honest outcome.
+-- WHAT AUTO LOOT BOTS MAY SERVE. v5.8 adds the Crew Combat Brain, a first-party
+-- implementation of the core three: `engage`, `target_selection` and
+-- `advanced_positioning` now default to the built-in provider like survival
+-- already did. `suppression`, `flanking` and `combat_planning` remain unserved
+-- until they exist -- Phase 3 work, not this one. A capability nobody owns falls
+-- to the built-in provider ONLY if the built-in provider can serve it; otherwise
+-- it is simply unserved, which is the honest outcome.
 --
 -- GRANULARITY IS THE WHOLE DESIGN. Ownership is per capability, never wholesale.
 -- A provider that claims `engage` has said "I decide how to fight" and nothing
@@ -50,16 +51,18 @@ CT.SUPPORTED_VERSIONS = { [1] = true }
 -- `alb_can_serve` states whether Auto Loot Bots has any implementation of its own.
 -- `deprecated` marks the two behaviours kept only for backward compatibility.
 CT.CAPABILITIES = {
-	-- Combat decision making. Auto Loot Bots does none of this and never will.
-	engage               = { alb_can_serve = false,
+	-- Combat decision making. v5.8: the Crew Combat Brain gives Auto Loot Bots a
+	-- first-party implementation of the core three; an external provider that
+	-- claims one still wins it outright (BUILTIN_PRIORITY never competes).
+	engage               = { alb_can_serve = true,
 		about = "deciding to fight, and how" },
-	target_selection     = { alb_can_serve = false,
+	target_selection     = { alb_can_serve = true,
 		about = "choosing and prioritising targets" },
 	suppression          = { alb_can_serve = false,
 		about = "suppressing fire on a position" },
 	flanking             = { alb_can_serve = false,
 		about = "manoeuvring around an enemy" },
-	advanced_positioning = { alb_can_serve = false,
+	advanced_positioning = { alb_can_serve = true,
 		about = "tactical cover, firing angles, sightlines" },
 	combat_planning      = { alb_can_serve = false,
 		about = "multi-step combat plans and squad tactics" },

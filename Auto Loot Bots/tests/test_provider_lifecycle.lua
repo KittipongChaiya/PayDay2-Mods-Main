@@ -53,15 +53,17 @@ T.test("the capability vocabulary is closed", function()
 	T.falsy(CT.is_capability(42))
 end)
 
-T.test("Auto Loot Bots can serve survival capabilities and no combat ones", function()
-	-- This table IS the boundary. If a combat capability ever gains
-	-- alb_can_serve = true, the mod has started making combat decisions again.
+T.test("Auto Loot Bots can serve survival and the core combat capabilities, but not the rest", function()
+	-- This table IS the boundary. v5.8: the Crew Combat Brain covers the core
+	-- three below; if a Phase-3 capability ever gains alb_can_serve = true, the
+	-- brain has grown a new skill and this test should grow to match it.
 	local ALB = load()
 	local CT = ALB.provider_contract
-	for _, name in ipairs({ "engage", "target_selection", "suppression", "flanking",
-		"advanced_positioning", "combat_planning" }) do
-		T.falsy(CT.alb_can_serve(name),
-			name .. " is a combat decision and must never be servable by ALB")
+	for _, name in ipairs({ "engage", "target_selection", "advanced_positioning" }) do
+		T.truthy(CT.alb_can_serve(name), name .. " is served by the Crew Combat Brain")
+	end
+	for _, name in ipairs({ "suppression", "flanking", "combat_planning" }) do
+		T.falsy(CT.alb_can_serve(name), name .. " has no implementation yet")
 	end
 	for _, name in ipairs({ "retreat", "regroup" }) do
 		T.truthy(CT.alb_can_serve(name), name .. " is survival and must stay with ALB")
@@ -92,7 +94,12 @@ T.test("servable names exactly the capabilities ALB implements", function()
 	for _, name in ipairs(servable) do set[name] = true end
 	T.truthy(set.retreat); T.truthy(set.regroup)
 	T.truthy(set.assist); T.truthy(set.escort)
-	T.falsy(set.engage, "ALB must not advertise itself as able to fight")
+	T.truthy(set.engage, "the Crew Combat Brain must advertise engage")
+	T.truthy(set.target_selection, "the Crew Combat Brain must advertise target_selection")
+	T.truthy(set.advanced_positioning, "the Crew Combat Brain must advertise advanced_positioning")
+	T.falsy(set.suppression, "suppression has no implementation yet")
+	T.falsy(set.flanking, "flanking has no implementation yet")
+	T.falsy(set.combat_planning, "combat_planning has no implementation yet")
 end)
 
 --============================================================================

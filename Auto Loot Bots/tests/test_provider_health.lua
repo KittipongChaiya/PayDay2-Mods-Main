@@ -82,7 +82,7 @@ T.test("silence past the timeout fails the provider and restores built-in behavi
 	ALB.combat_ai:tick(20)    -- far past the 6s default with no beat
 	T.eq(ALB.combat_ai:state_of("ext"), S.FAILED)
 	T.truthy(ALB.combat_ai:serves("retreat"), "retreat must come home")
-	T.eq(ALB.combat_ai:owner_of("engage"), nil, "and engage is unowned again")
+	T.eq(ALB.combat_ai:owner_of("engage"), "alb_builtin", "and engage returns to the built-in brain")
 end)
 
 T.test("the timeout is configurable", function()

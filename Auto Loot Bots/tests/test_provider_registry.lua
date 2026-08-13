@@ -112,12 +112,13 @@ T.test("with no providers, Auto Loot Bots serves exactly the survival capabiliti
 	T.truthy(ALB.combat_ai:serves("escort"))
 end)
 
-T.test("with no providers, combat capabilities are owned by nobody", function()
-	-- The honest answer: Auto Loot Bots does not fight, so nobody is doing this.
+T.test("with no providers, Phase-3 combat capabilities are owned by nobody", function()
+	-- The honest answer: nothing implements these yet, so nobody is doing this.
+	-- The core three (engage, target_selection, advanced_positioning) default to
+	-- the built-in Crew Combat Brain instead -- see test_crew_brain.lua.
 	local ALB = load()
 	ALB.combat_ai:tick(0)
-	for _, cap in ipairs({ "engage", "target_selection", "suppression", "flanking",
-		"advanced_positioning", "combat_planning" }) do
+	for _, cap in ipairs({ "suppression", "flanking", "combat_planning" }) do
 		T.eq(ALB.combat_ai:owner_of(cap), nil, cap .. " must be unowned")
 		T.falsy(ALB.combat_ai:serves(cap), "ALB must not claim " .. cap)
 	end
@@ -214,7 +215,7 @@ T.test("switching external combat AI off returns everything to the built-in prov
 	ALB.combat_ai:heartbeat("ext")
 	ALB.combat_ai:tick(1)
 	T.truthy(ALB.combat_ai:serves("retreat"), "retreat must come home")
-	T.eq(ALB.combat_ai:owner_of("engage"), nil, "and engage becomes unowned again")
+	T.eq(ALB.combat_ai:owner_of("engage"), BUILTIN, "and engage returns to the built-in brain")
 	T.eq(ALB.combat_ai:state_of("ext"), ALB.provider_lifecycle.STATE.SUSPENDED)
 end)
 

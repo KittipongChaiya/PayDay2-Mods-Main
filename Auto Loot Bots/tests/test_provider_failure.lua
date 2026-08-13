@@ -155,7 +155,8 @@ local function assert_nothing_stranded(ALB, hauler, worker, bag_key, label)
 
 	T.truthy(ALB.combat_ai:serves("retreat"), label .. ": survival was not restored")
 	T.truthy(ALB.combat_ai:serves("regroup"), label .. ": regroup was not restored")
-	T.eq(ALB.combat_ai:owner_of("engage"), nil, label .. ": engage is still claimed")
+	T.eq(ALB.combat_ai:owner_of("engage"), "alb_builtin",
+		label .. ": engage did not return to the built-in brain")
 
 	T.truthy(ALB.jobs.by_bot[hauler:key()], label .. ": the haul was lost")
 	T.eq(ALB.jobs.by_bot[hauler:key()].phase, "deliver", label .. ": the haul changed phase")
