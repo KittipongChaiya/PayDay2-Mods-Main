@@ -56,6 +56,7 @@ local files = {
 	"test_combat_bridge.lua",
 	"test_provider_failure.lua",
 	"test_crew_brain.lua",
+	"test_targeting.lua",
 	"test_contract_boundary.lua",
 	"test_combat_invariant.lua",
 	"test_tasks.lua",
