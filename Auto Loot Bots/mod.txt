@@ -3,7 +3,7 @@
 	"description": "An autonomous loot-logistics brain for your AI teammates in both Stealth and Loud, with no player commands. A predictive planner assigns every unsecured bag globally optimally (bag value, route cost, risk, escape state, bot availability); a modular manager architecture (mission analysis, navigation, reservation, task scheduling, delivery, behaviour) drives it event-driven. Bots detect all drop-offs dynamically (escape vehicles, loot zones, helis, boats, ziplines) with no map hardcoding, recover from being stuck, re-path to moving escapes, and relay and stage loot on long routes. It does not make combat decisions: it keeps only the survival behaviour bots need to finish a haul, and hands combat to a compatible combat-AI mod when one is installed — pausing loot work during a fight and resuming the same unfinished haul afterwards, with bags and reservations intact. Host-authoritative; presets, statistics and live-reloadable options included.",
 	"author": "Claude",
 	"contact": "",
-	"version" : "5.7.0-dev",
+	"version" : "5.8.0-dev",
 	"blt_version": 2,
 	"priority": 10,
 	"hooks": [

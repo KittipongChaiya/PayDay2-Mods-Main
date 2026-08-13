@@ -3,6 +3,45 @@
 All notable changes to **Auto Loot Bots**. This project layers each version on
 the previous one — stable systems are extended, not replaced.
 
+## 5.8.0-dev — The Crew Combat Brain (in progress)
+
+Auto Loot Bots grows its own combat tactics — as the built-in default provider,
+so every promise the v5.7 provider API makes to external combat-AI mods still
+holds: register, claim a capability, and the brain steps aside for exactly that
+capability, in the same scan.
+
+### Added
+- **The Crew Combat Brain** (`lua/combat_ai/`). Phase 1 of three (tactics, then
+  stats, then maneuvers/special actions — see
+  `docs/superpowers/specs/2026-08-13-combat-system-design.md`).
+- **Focus fire** (`lua/combat_ai/targeting.lua`, `lua/combat_ai/brain.lua`).
+  Each scan the brain elects one crew focus target — specials first (cloaker,
+  taser, dozer, medic, sniper), closer first, with hysteresis so the crew's aim
+  does not flip between comparable threats. A guarded wrap of
+  `TeamAILogicIdle._get_priority_attention` (the one choke point every team-AI
+  logic state consults) swaps the elected target in when the bot can genuinely
+  fight it: identified, combat reaction, inside the engagement range. Any error
+  restores vanilla aim.
+- **Firing positions** (`lua/combat_ai/positioning.lua`). A `combat_position`
+  behaviour on the existing utility manager: idle bots in a hot fight move to
+  points with a verified sightline to the focus target, friendly ground and low
+  danger. Capped below `hold_cover` — a bot standing in fire gets out first and
+  finds angles second. Serves `advanced_positioning` and withdraws the moment an
+  external provider claims it.
+- Menu: Crew Combat Brain master toggle, focus fire, firing positions,
+  engagement range — all on by default, tuned for Death Sentence.
+
+### Changed
+- **`engage`, `target_selection` and `advanced_positioning` are now servable by
+  the built-in provider** (`providers/contract.lua`). Ownership still defaults
+  per capability and an external claimant still wins outright; what changes is
+  that an unclaimed core capability now falls to the Crew Brain instead of
+  being unserved. `suppression`, `flanking` and `combat_planning` remain
+  unserved until Phase 3 implements them.
+- The combat bridge is intentionally unchanged: it stands down when the
+  built-in owns `engage`, so the brain never pauses logistics — bots fight when
+  vanilla decides they fight, only better aimed and better placed.
+
 ## 5.7.0-dev — Combat decoupling and external combat-AI compatibility (in progress)
 
 Auto Loot Bots stops owning combat. Everything that decides *how to fight* — target

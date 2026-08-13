@@ -52,16 +52,22 @@ looks installed and does nothing.
 
 | Capability | Meaning | Claiming it replaces |
 |---|---|---|
-| `engage` | deciding to fight, and how | nothing of ALB's |
-| `target_selection` | choosing and prioritising targets | nothing of ALB's |
+| `engage` | deciding to fight, and how | the Crew Brain's engagement (v5.8) |
+| `target_selection` | choosing and prioritising targets | the Crew Brain's focus fire (v5.8) |
 | `suppression` | suppressing fire on a position | nothing of ALB's |
 | `flanking` | manoeuvring around an enemy | nothing of ALB's |
-| `advanced_positioning` | tactical cover, firing angles, sightlines | nothing of ALB's |
+| `advanced_positioning` | tactical cover, firing angles, sightlines | the Crew Brain's firing positions (v5.8) |
 | `combat_planning` | multi-step plans and squad tactics | nothing of ALB's |
 | `retreat` | moving a bot out of danger | ALB's `hold_cover` |
 | `regroup` | bringing an isolated bot back to the crew | ALB's `regroup` |
 | `assist` *(deprecated)* | moving toward an ally under fire | ALB's `assist_combat` |
 | `escort` *(deprecated)* | staying near a player | ALB's `escort_player` |
+
+Since v5.8 Auto Loot Bots ships its own tactics layer (the Crew Combat Brain)
+behind the same ownership rules: it is the built-in default, it never competes
+on priority, and a capability you claim is yours outright — the brain steps
+aside for exactly that capability in the same scan, and takes it back when you
+unregister or fail.
 
 **Ownership is granular.** Declaring `engage` does not switch off Auto Loot Bots'
 survival behaviour — you have said *"I decide how to fight"*, not *"stop keeping

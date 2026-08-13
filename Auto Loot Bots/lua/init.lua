@@ -12,7 +12,7 @@ end
 _G.AutoLootBots = _G.AutoLootBots or {}
 local ALB = _G.AutoLootBots
 
-ALB.VERSION = "5.7.0-dev"
+ALB.VERSION = "5.8.0-dev"
 -- Capture the mod's folder from whichever hook loaded us first.
 ALB.mod_path = ALB.mod_path or ModPath
 
@@ -146,6 +146,13 @@ load_module("behaviors/tactical.lua")         -- clear_path (logistics support, 
 -- evaluates a firing position or decides to engage; a boundary test enforces that.
 load_module("survival/safety.lua")            -- v5.7 retreat / crew centre / isolation
 load_module("survival/behaviors.lua")         -- v5.7 hold_cover / regroup (danger-aware)
+-- v5.8 the Crew Combat Brain: first-party combat tactics as the built-in
+-- default provider. Loaded after the behaviour manager and survival (its
+-- descriptor joins their contest) and after the provider registry (its gates
+-- ask serves()). An external provider that registers takes what it claims.
+load_module("combat_ai/targeting.lua")        -- v5.8 threat scoring + focus fire
+load_module("combat_ai/brain.lua")            -- v5.8 focus election + gates
+load_module("combat_ai/positioning.lua")      -- v5.8 firing-position behaviour
 -- Loaded after the behaviour manager, because it registers descriptors into it.
 load_module("providers/deprecated.lua")       -- v5.7 DEPRECATED assist / escort
 load_module("combat.lua")                      -- v5.7 DEPRECATED shim for ALB.combat

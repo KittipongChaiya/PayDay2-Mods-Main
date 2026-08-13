@@ -67,5 +67,16 @@ function H:install()
 	post("ObjectivesManager", "complete_objective", "AutoLootBots_ObjComplete", objective_evt("complete"))
 	post("ObjectivesManager", "remove_objective", "AutoLootBots_ObjRemove", objective_evt("remove"))
 
+	-- v5.8: focus-fire attention override. Failure is survivable and logged --
+	-- the brain's positioning still works, bots just aim vanilla.
+	if ALB.targeting and ALB.targeting.install then
+		local ok = ALB.util.try(function() return ALB.targeting.install() end,
+			"targeting hook install")
+		if not ok then
+			ALB.logger:info(ALB.logger.SUB.combat, nil,
+				"focus-fire hook unavailable; vanilla target selection stays")
+		end
+	end
+
 	L:info(L.SUB.hooks, nil, "vanilla event hooks installed")
 end
