@@ -52,7 +52,7 @@ looks installed and does nothing.
 
 | Capability | Meaning | Claiming it replaces |
 |---|---|---|
-| `engage` | deciding to fight, and how | the Crew Brain's engagement (v5.8) |
+| `engage` | deciding to fight, and how | nothing yet — reserved for the Crew Brain's engagement policy (v5.8+) |
 | `target_selection` | choosing and prioritising targets | the Crew Brain's focus fire (v5.8) |
 | `suppression` | suppressing fire on a position | nothing of ALB's |
 | `flanking` | manoeuvring around an enemy | nothing of ALB's |
@@ -65,8 +65,9 @@ looks installed and does nothing.
 
 Since v5.8 Auto Loot Bots ships its own tactics layer (the Crew Combat Brain)
 behind the same ownership rules: it is the built-in default, it never competes
-on priority, and a capability you claim is yours outright — the brain steps
-aside for exactly that capability in the same scan, and takes it back when you
+on priority, and a capability you claim is yours outright — registration takes
+one lifecycle tick to promote your provider, and from the scan ownership flips
+the brain steps aside for exactly that capability, taking it back when you
 unregister or fail.
 
 **Ownership is granular.** Declaring `engage` does not switch off Auto Loot Bots'
@@ -78,6 +79,13 @@ keep doing it under you. Claim only what you actually implement.
 **`engage` is the delegation trigger.** Auto Loot Bots suspends a bot's logistics
 only for the provider that owns `engage`. A provider that owns only `retreat` has
 replaced a behaviour; it has not taken responsibility for the bot.
+
+Since v5.8, claiming `engage` alone leaves the Crew Brain's focus fire (and its
+firing positions) active underneath you — `target_selection` and
+`advanced_positioning` still belong to the built-in until you claim them. Under
+v5.7 there was no built-in tactics layer, so `engage` alone implied vanilla
+targeting under your engagement decisions; claim `target_selection` to take the
+crew's aim away from the brain.
 
 ---
 

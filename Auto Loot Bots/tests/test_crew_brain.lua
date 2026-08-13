@@ -121,7 +121,7 @@ T.test("focus is a fresh copy each call and carries no unit or raw key", functio
 	T.eq(ALB.combat_brain:focus().key, "cop", "mutating a copy must change nothing")
 end)
 
-T.test("no focus without targeting: master off, feature off, or capability lost", function()
+T.test("no focus without a consumer: master off, both features off, or both capabilities lost", function()
 	local ALB = load()
 	ALB.bots = ALB.bots or {}
 	ALB.bots.all_bots = function() return {} end
@@ -133,14 +133,59 @@ T.test("no focus without targeting: master off, feature off, or capability lost"
 
 	ALB.settings.combat_brain_enabled = true
 	ALB.settings.targeting_focus_fire = false
+	ALB.settings.behavior_combat_position = false
 	ALB.combat_brain:tick(2)
-	T.eq(ALB.combat_brain:focus(), nil, "the feature toggle must gate targeting")
+	T.eq(ALB.combat_brain:focus(), nil,
+		"with both consumers switched off there is nobody to elect for")
 
 	ALB.settings.targeting_focus_fire = true
-	activate_external(ALB, { "target_selection" })
+	ALB.settings.behavior_combat_position = true
+	activate_external(ALB, { "target_selection", "advanced_positioning" })
 	ALB.combat_brain:tick(3)
 	T.eq(ALB.combat_brain:focus(), nil,
-		"an external owner of target_selection must silence the brain")
+		"an external owner of both consumer capabilities must silence the brain")
+end)
+
+T.test("focus survives focus-fire off while firing positions stay on", function()
+	local ALB = load()
+	ALB.bots = ALB.bots or {}
+	ALB.bots.all_bots = function() return {} end
+	fake_enemies(ALB, { enemy("cop", nil, 500) })
+
+	ALB.settings.targeting_focus_fire = false
+	ALB.settings.behavior_combat_position = true
+	ALB.combat_brain:tick(1)
+	T.truthy(ALB.combat_brain:focus(),
+		"positioning still needs a focus when focus fire is off")
+	T.falsy(ALB.combat_brain:targeting_active(),
+		"the attention hook must stay down when focus fire is off")
+end)
+
+T.test("losing target_selection alone leaves the election serving positioning", function()
+	local ALB = load()
+	ALB.bots = ALB.bots or {}
+	ALB.bots.all_bots = function() return {} end
+	fake_enemies(ALB, { enemy("cop", nil, 500) })
+
+	activate_external(ALB, { "target_selection" })
+	ALB.combat_brain:tick(1)
+	T.truthy(ALB.combat_brain:focus(),
+		"advanced_positioning is still built-in, so its focus supply must live")
+	T.falsy(ALB.combat_brain:targeting_active(),
+		"the hook must not aim bots while an external owns target_selection")
+end)
+
+T.test("losing advanced_positioning alone leaves the election serving the hook", function()
+	local ALB = load()
+	ALB.bots = ALB.bots or {}
+	ALB.bots.all_bots = function() return {} end
+	fake_enemies(ALB, { enemy("cop", nil, 500) })
+
+	activate_external(ALB, { "advanced_positioning" })
+	ALB.combat_brain:tick(1)
+	T.truthy(ALB.combat_brain:focus(),
+		"focus fire is still built-in, so the election must keep running")
+	T.truthy(ALB.combat_brain:targeting_active())
 end)
 
 T.test("focus clears when the enemy list empties, and on heist boundaries", function()

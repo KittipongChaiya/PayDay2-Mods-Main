@@ -84,15 +84,29 @@ end)
 T.test("pick() prefers the focus only when it is a live combat-ready attention", function()
 	local TG = load()
 	local opts = { react_combat = 4, range = 3000 }
-	local focus = { u_key = "F", identified = true, reaction = 5, dist = 1000 }
+	local focus = { u_key = "F", identified = true, verified = true,
+		reaction = 5, dist = 1000 }
 	T.eq(TG.pick("V", focus, opts), "focus")
 	T.eq(TG.pick("V", nil, opts), "vanilla")
-	T.eq(TG.pick("V", { u_key = "F", identified = false, reaction = 5, dist = 1000 }, opts),
-		"vanilla")
-	T.eq(TG.pick("V", { u_key = "F", identified = true, reaction = 2, dist = 1000 }, opts),
-		"vanilla")
-	T.eq(TG.pick("V", { u_key = "F", identified = true, reaction = 5, dist = 9000 }, opts),
-		"vanilla")
+	T.eq(TG.pick("V", { u_key = "F", identified = false, verified = true,
+		reaction = 5, dist = 1000 }, opts), "vanilla")
+	T.eq(TG.pick("V", { u_key = "F", identified = true, verified = true,
+		reaction = 2, dist = 1000 }, opts), "vanilla")
+	T.eq(TG.pick("V", { u_key = "F", identified = true, verified = true,
+		reaction = 5, dist = 9000 }, opts), "vanilla")
+end)
+
+T.test("pick() refuses a focus the bot cannot see", function()
+	local TG = load()
+	-- Vanilla grants its top priority band only to a VISIBLE dangerous special;
+	-- the focus must meet the same bar, or a bot whose own pick was a visible cop
+	-- gets re-aimed at a wall.
+	local opts = { react_combat = 4, range = 3000 }
+	T.eq(TG.pick("V", { u_key = "F", identified = true, verified = false,
+		reaction = 5, dist = 1000 }, opts), "vanilla")
+	T.eq(TG.pick("V", { u_key = "F", identified = true,
+		reaction = 5, dist = 1000 }, opts), "vanilla",
+		"a missing verified flag must read as not visible")
 end)
 
 T.test("install() declines gracefully when the engine class is absent", function()
@@ -106,8 +120,8 @@ T.test("the installed wrapper swaps the vanilla pick for the focus target", func
 	local ALB = _G.AutoLootBots
 
 	-- A stand-in class with a vanilla selection that always picks V.
-	local att_V = { u_key = "V", identified = true, reaction = 5 }
-	local att_F = { u_key = "F", identified = true, reaction = 5,
+	local att_V = { u_key = "V", identified = true, verified = true, reaction = 5 }
+	local att_F = { u_key = "F", identified = true, verified = true, reaction = 5,
 		m_pos = _G.Vector3(0, 0, 0) }
 	_G.TeamAILogicIdle = {
 		_get_priority_attention = function(_data, _objects) return att_V, 3, 5 end,
@@ -126,6 +140,12 @@ T.test("the installed wrapper swaps the vanilla pick for the focus target", func
 	local data = { m_pos = _G.Vector3(0, 0, 0) }
 	local best = _G.TeamAILogicIdle._get_priority_attention(data, { F = att_F, V = att_V })
 	T.eq(best, att_F, "the crew focus must win the attention contest")
+
+	-- A focus behind a wall (not verified) must not steal the bot's aim.
+	att_F.verified = false
+	best = _G.TeamAILogicIdle._get_priority_attention(data, { F = att_F, V = att_V })
+	T.eq(best, att_V, "an unseen focus must leave vanilla's visible pick alone")
+	att_F.verified = true
 
 	-- With the brain inactive the wrapper is transparent.
 	ALB.combat_brain.targeting_active = function() return false end

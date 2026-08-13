@@ -6,10 +6,15 @@
 -- the firing-position behaviour.
 --
 -- IT OWNS NOTHING ANOTHER MOD CLAIMED. Every gate below re-checks the registry
--- through serves(): the moment an external provider takes target_selection the
--- brain stops electing, in the same scan, with nothing to hand back. The brain
--- has no lifecycle, no heartbeat and no suspension precisely because it holds
--- no state a failure could strand -- the entire record is one focus table.
+-- through serves(): from the scan ownership of a capability flips to an
+-- external provider (registration itself takes a lifecycle tick to promote the
+-- newcomer), the brain stops using that capability, with nothing to hand back.
+-- The election itself runs for the UNION of its built-in consumers -- the
+-- attention hook (target_selection) and the firing-position behaviour
+-- (advanced_positioning) -- so losing one consumer never starves the other.
+-- The brain has no lifecycle, no heartbeat and no suspension precisely because
+-- it holds no state a failure could strand -- the entire record is one focus
+-- table.
 --
 -- WHY NO ENGAGE TICK. Owning `engage` as the built-in changes nothing in the
 -- bridge (bridge.lua stands down for BUILTIN_ID by design), so Phase 1 never
@@ -30,18 +35,41 @@ function CB:master_enabled()
 	return (ALB.settings and ALB.settings.combat_brain_enabled) and true or false
 end
 
+-- Does the registry confirm the built-in still serves `cap`? Fails CLOSED,
+-- unlike the survival gate: survival keeps bots alive and must run through a
+-- broken lookup; the brain's tactics are enhancements, and an enhancement that
+-- cannot verify its mandate stays quiet. With no registry loaded at all there
+-- is nobody to yield to, so the answer is yes.
+function CB:_serves(cap)
+	local RG = ALB.combat_ai
+	if not (RG and RG.serves) then return true end
+	local ok, serves = pcall(function() return RG:serves(cap) end)
+	return (ok and serves) and true or false
+end
+
+-- Gate for the ATTENTION HOOK only: may the brain steer what bots aim at?
 function CB:targeting_active()
 	if not self:master_enabled() then return false end
 	if not (ALB.settings and ALB.settings.targeting_focus_fire) then return false end
-	local RG = ALB.combat_ai
-	if RG and RG.serves then
-		local ok, serves = pcall(function() return RG:serves("target_selection") end)
-		-- Fails CLOSED, unlike the survival gate: survival keeps bots alive and
-		-- must run through a broken lookup; focus fire is an enhancement, and an
-		-- enhancement that cannot verify its mandate stays quiet.
-		if not ok or not serves then return false end
+	return self:_serves("target_selection")
+end
+
+-- Gate for the ELECTION in tick(): does ANY built-in consumer still need a
+-- focus? The hook wants one for aim (target_selection), the positioning
+-- behaviour wants one for sightlines (advanced_positioning). Tying the
+-- election to targeting alone silently killed firing positions whenever focus
+-- fire was off or externally owned -- losing one capability must never take
+-- down the implementation of another.
+function CB:election_active()
+	if not self:master_enabled() then return false end
+	local S = ALB.settings
+	if S and S.targeting_focus_fire and self:_serves("target_selection") then
+		return true
 	end
-	return true
+	if S and S.behavior_combat_position and self:_serves("advanced_positioning") then
+		return true
+	end
+	return false
 end
 
 -- The published focus: a fresh table of plain values per call, no unit and no
@@ -108,7 +136,7 @@ end
 
 function CB:tick(t)
 	self._now = t or 0
-	if not self:targeting_active() then
+	if not self:election_active() then
 		self._focus = nil
 		return
 	end

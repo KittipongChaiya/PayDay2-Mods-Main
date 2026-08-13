@@ -139,6 +139,14 @@ load_module("managers/coordinator.lua")       -- v4 mission coordinator (inert u
 load_module("managers/interaction.lua")       -- v5 interaction driver (inert until a definition registers)
 load_module("managers/drills.lua")            -- drill repair (interaction definition, opt-in)
 load_module("managers/ecm.lua")               -- ECM chaining (in-place interaction, experimental, opt-in)
+-- v5.8 the Crew Combat Brain's election half. Registration order is tick
+-- order, so the brain must tick BEFORE the behaviour manager: the positioning
+-- behaviour reads the focus during the behaviour tick, and a brain that ticked
+-- after it would feed every firing-position election a scan-stale focus. It
+-- still sits after the provider registry, whose serves() answer gates every
+-- election, and after the threat/danger intel it reads.
+load_module("combat_ai/targeting.lua")        -- v5.8 threat scoring + focus fire
+load_module("combat_ai/brain.lua")            -- v5.8 focus election + gates
 load_module("managers/behavior.lua")          -- utility-AI role selector
 load_module("behaviors/core.lua")             -- carry_loot / revive / wait (passive)
 load_module("behaviors/tactical.lua")         -- clear_path (logistics support, opt-in)
@@ -146,12 +154,11 @@ load_module("behaviors/tactical.lua")         -- clear_path (logistics support, 
 -- evaluates a firing position or decides to engage; a boundary test enforces that.
 load_module("survival/safety.lua")            -- v5.7 retreat / crew centre / isolation
 load_module("survival/behaviors.lua")         -- v5.7 hold_cover / regroup (danger-aware)
--- v5.8 the Crew Combat Brain: first-party combat tactics as the built-in
--- default provider. Loaded after the behaviour manager and survival (its
--- descriptor joins their contest) and after the provider registry (its gates
--- ask serves()). An external provider that registers takes what it claims.
-load_module("combat_ai/targeting.lua")        -- v5.8 threat scoring + focus fire
-load_module("combat_ai/brain.lua")            -- v5.8 focus election + gates
+-- v5.8 the Crew Combat Brain's positioning half: loaded after the behaviour
+-- manager and survival because its descriptor joins their contest -- unlike
+-- the brain above, it registers a behaviour rather than a manager, so this
+-- line's position sets contest membership, not tick order. An external
+-- provider that registers takes what it claims.
 load_module("combat_ai/positioning.lua")      -- v5.8 firing-position behaviour
 -- Loaded after the behaviour manager, because it registers descriptors into it.
 load_module("providers/deprecated.lua")       -- v5.7 DEPRECATED assist / escort

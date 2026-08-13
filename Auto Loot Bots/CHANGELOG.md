@@ -8,7 +8,8 @@ the previous one — stable systems are extended, not replaced.
 Auto Loot Bots grows its own combat tactics — as the built-in default provider,
 so every promise the v5.7 provider API makes to external combat-AI mods still
 holds: register, claim a capability, and the brain steps aside for exactly that
-capability, in the same scan.
+capability — from the scan ownership flips, one lifecycle tick after
+registration promotes the newcomer.
 
 ### Added
 - **The Crew Combat Brain** (`lua/combat_ai/`). Phase 1 of three (tactics, then
@@ -20,14 +21,15 @@ capability, in the same scan.
   does not flip between comparable threats. A guarded wrap of
   `TeamAILogicIdle._get_priority_attention` (the one choke point every team-AI
   logic state consults) swaps the elected target in when the bot can genuinely
-  fight it: identified, combat reaction, inside the engagement range. Any error
-  restores vanilla aim.
+  fight it: identified, verified line of sight, combat reaction, inside the
+  engagement range. Any error restores vanilla aim.
 - **Firing positions** (`lua/combat_ai/positioning.lua`). A `combat_position`
   behaviour on the existing utility manager: idle bots in a hot fight move to
   points with a verified sightline to the focus target, friendly ground and low
-  danger. Capped below `hold_cover` — a bot standing in fire gets out first and
-  finds angles second. Serves `advanced_positioning` and withdraws the moment an
-  external provider claims it.
+  danger. Utility capped at 35, under `hold_cover`'s 45 ceiling — the two can be
+  comparable at moderate danger, but a bot standing in genuinely hot fire sees
+  `hold_cover` outbid this and gets out first, finding angles second. Serves
+  `advanced_positioning` and withdraws the moment an external provider claims it.
 - Menu: Crew Combat Brain master toggle, focus fire, firing positions,
   engagement range — all on by default, tuned for Death Sentence.
 

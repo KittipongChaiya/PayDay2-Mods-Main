@@ -203,6 +203,7 @@ ALB.C = {
 	combat_position_ring = 800,         -- candidate firing-position radius (cm)
 	combat_position_danger_limit = 2.0, -- never elect a spot hotter than this
 	combat_position_utility = 35,       -- cap: below hold_cover (45), above regroup (25)
+	combat_position_probes = 3,         -- sightline raycasts per election (los_budget guard)
 }
 
 -- User-facing defaults. Keys here define the full, valid settings surface;

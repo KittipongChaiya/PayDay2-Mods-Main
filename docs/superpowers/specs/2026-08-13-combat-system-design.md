@@ -64,6 +64,11 @@ Key properties:
   `lua/providers/bridge.lua`: bot enters a fight → logistics suspended with a
   resume point; fight ends → bag, reservation, and interaction clock restored.
   No new suspension code is written.
+  *Phase 1 amendment:* the bridge deliberately stands down for the built-in
+  provider (`BUILTIN_ID`), so no logistics pause happens in Phase 1 — the
+  brain's `engage` claim is a reservation, not an implementation. Suspension
+  remains a consequence of external delegation only; the bridge activation
+  described above is deferred to the engagement policy of a later phase.
 
 The brain implements (over its phases): `engage`, `target_selection`,
 `advanced_positioning`, later `flanking`, `suppression`, `combat_planning`.

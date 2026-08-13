@@ -84,10 +84,13 @@ end
 
 -- Should the bot attend the focus instead of vanilla's pick? Pure, so the
 -- boundary between "enhancing aim" and "hallucinating a target" is testable:
--- the focus must be identified, at combat reaction, and inside range.
+-- the focus must be identified, VERIFIED (line of sight -- vanilla grants its
+-- top priority band only to a visible dangerous special, and the focus claims
+-- exactly that band), at combat reaction, and inside range.
 function TG.pick(vanilla_key, focus, opts)
 	if type(focus) ~= "table" then return "vanilla" end
 	if not focus.identified then return "vanilla" end
+	if not focus.verified then return "vanilla" end
 	local react_combat = (opts and opts.react_combat) or 0
 	if not focus.reaction or focus.reaction < react_combat then return "vanilla" end
 	if (tonumber(focus.dist) or math.huge) > ((opts and opts.range) or 3000) then
@@ -117,6 +120,7 @@ function TG._override(data, attention_objects, best)
 	local choice = TG.pick(best and best.u_key, {
 		u_key = focus_key,
 		identified = att.identified and true or false,
+		verified = att.verified and true or false,
 		reaction = att.reaction,
 		dist = dist,
 	}, {
