@@ -31,6 +31,7 @@ local files = {
 	"test_design_laws.lua",
 	"test_selftest.lua",
 	"test_integration.lua",
+	"test_scenarios.lua",
 }
 
 local only = _G.__AAD_ONLY

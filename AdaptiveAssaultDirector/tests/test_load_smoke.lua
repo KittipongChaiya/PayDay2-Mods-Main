@@ -13,7 +13,7 @@ T.test("smoke: init.lua loads every module via dofile in a game-like env", funct
 		"tension", "levers", "snapshot", "controller", "hooks", "selftest" }) do
 		T.truthy(AAD[mod], "module missing after init: " .. mod)
 	end
-	T.eq(AAD.version, "0.1.0")
+	T.eq(AAD.version, "1.0.0")
 	-- idempotent
 	local before = AAD
 	dofile(mock._root .. "/lua/init.lua")
@@ -27,5 +27,5 @@ T.test("smoke: mod.txt is valid and wires the three entry scripts", function()
 	T.truthy(src:find("lib/setups/gamesetup", 1, true))
 	T.truthy(src:find("lib/managers/menumanager", 1, true))
 	T.truthy(src:find("lib/managers/group_ai_states/groupaistatebesiege", 1, true))
-	T.truthy(src:find('"0.1.0"', 1, true))
+	T.truthy(src:find('"1.0.0"', 1, true))
 end)

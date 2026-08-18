@@ -41,9 +41,9 @@ the way". The diagnostic report is the answer: press **Write diagnostic
 report** in Mod Options, at any time including mid-heist, and the SuperBLT log
 gets the director's live state.
 
-    ---- Adaptive Assault Director v0.1.0 ----
+    ---- Adaptive Assault Director v1.0.0 ----
     status      : running and adapting
-    tension     : score 0.85   zone low   band [0.40, 0.60]
+    tension     : score 0.15   zone low   band [0.40, 0.60]
     pressure    : downs 0.00  custody 0.00  health 0.00  dominance 1.00  -> 0.15
     multipliers : force x1.13   pool x1.17   sustain x1.22   break x0.83
     strength    : 0.70
@@ -61,14 +61,21 @@ game was handed.
 - SuperBLT
 - Host only (clients in multiplayer are deliberately inert)
 
-## Design notes (deviations from the original spec)
+## Design notes
 
-Three simplifications against the design document, made deliberately:
-the "damage taken in a sliding window" signal was dropped (crew health
-ratio proxies it), bot health is excluded rather than down-weighted (only
-human players are read), and kill rate gates on police presence rather
-than scaling relative to force size. None of these changes the tension
-band's behavior class; all are revisitable in tuning.
+Three things differ from the original design document. All three are settled
+decisions with reasons recorded in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md),
+not open questions:
+
+- **Bots are excluded rather than down-weighted.** The engine already keeps
+  separate rosters and the mod reads only the human one. Bots do not
+  experience difficulty.
+- **Dominance is gated on police presence, not normalised by it.** Police count
+  is downstream of the force the director itself sets, so normalising by it
+  would close a positive-feedback loop.
+- **There is no damage-taken window.** Crew health carries that load; the
+  pattern the derivative signal would catch -- heavy damage then healed --
+  describes a crew that is coping, not one under pressure.
 
 ## Compatibility
 
@@ -90,3 +97,13 @@ inverts, response depth is monotone, the bounds are absolute, and the shared
 `NEUTRAL` table is never written through. Each law sweeps the whole input space
 rather than sampling. If a law fails after a tuning edit, the constant is
 wrong, not the law.
+
+`tests/test_scenarios.lua` drives whole simulated heists -- eight to twelve
+assault cycles through the real hooks -- and checks what only shows up over a
+session: that a recovered crew is handed vanilla again rather than left on
+easy, that a steady crew settles instead of flapping between zones, that
+nothing compounds across a dozen cycles, and that the shared `force_pool` tweak
+comes back byte-identical every time.
+
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) records the pipeline, the four
+hook sites with their vanilla line references, and the decisions worth knowing.

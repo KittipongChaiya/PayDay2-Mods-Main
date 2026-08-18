@@ -10,7 +10,7 @@ end
 _G.AdaptiveAssaultDirector = _G.AdaptiveAssaultDirector or {}
 
 local AAD = _G.AdaptiveAssaultDirector
-AAD.version = "0.1.0"
+AAD.version = "1.0.0"
 AAD._loaded = true
 
 local root = ModPath
