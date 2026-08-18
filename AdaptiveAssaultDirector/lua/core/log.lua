@@ -15,13 +15,7 @@ function L.set_sink(fn)
 	L._sink = fn
 end
 
-local function emit(lvl, msg)
-	if LEVELS[lvl] < L._level then
-		return
-	end
-
-	local line = "[AAD:" .. lvl .. "] " .. tostring(msg)
-
+local function write(line)
 	if L._sink then
 		L._sink(line)
 	elseif _G.log then
@@ -29,6 +23,21 @@ local function emit(lvl, msg)
 	else
 		io.write(line .. "\n")
 	end
+end
+
+local function emit(lvl, msg)
+	if LEVELS[lvl] < L._level then
+		return
+	end
+
+	write("[AAD:" .. lvl .. "] " .. tostring(msg))
+end
+
+-- On-demand diagnostics deliberately bypass the level filter. A report the
+-- player asked for that prints nothing because the level was left at warn is
+-- a trap, not a diagnostic.
+function L.report(msg)
+	write("[AAD:report] " .. tostring(msg))
 end
 
 function L.debug(msg) emit("debug", msg) end

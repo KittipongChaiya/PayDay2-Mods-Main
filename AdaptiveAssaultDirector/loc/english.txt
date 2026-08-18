@@ -11,6 +11,14 @@
 	"aad_band_narrow": "Narrow (reacts sooner)",
 	"aad_band_default": "Default",
 	"aad_band_wide": "Wide (reacts later)",
+	"aad_set_log_level": "Log detail",
+	"aad_set_log_level_desc": "How much the director writes to the SuperBLT log. Debug records every adjusted number; Info writes one line per assault.",
+	"aad_log_debug": "Debug (every adjustment)",
+	"aad_log_info": "Info (one line per assault)",
+	"aad_log_warn": "Warnings only",
+	"aad_log_off": "Off",
+	"aad_run_diagnostic": "Write diagnostic report",
+	"aad_run_diagnostic_desc": "Writes what the director currently sees -- status, tension and the live multipliers -- to the SuperBLT log. Safe to use at any time, including mid-heist.",
 	"aad_menu_closed": "aad_menu_closed",
 	"aad_toggle_enabled": "aad_toggle_enabled"
 }

@@ -40,6 +40,57 @@ function CT.multipliers()
 	return CT._mults
 end
 
+-- Which gate is holding the director off, in the order active() applies them.
+-- Named rather than boolean because "inactive" is exactly the unhelpful answer
+-- a player reporting "it does nothing" already has.
+local function gate(d)
+	if not d then
+		return "uninitialised"
+	elseif not d.config.get("enabled") then
+		return "disabled"
+	elseif not d.session.started then
+		return "not_started"
+	elseif not is_host(d) then
+		return "not_host"
+	elseif d.session.dormant then
+		return "dormant"
+	end
+
+	return "ok"
+end
+
+-- The live diagnosis, for lua/selftest.lua. Reads CT.multipliers() -- the same
+-- call the hooks make -- rather than recomputing, so a report can never
+-- describe something other than what the game is actually being handed.
+function CT.diagnostics()
+	local d = CT._d
+	local s = CT._tension_state
+	local m = CT.multipliers()
+
+	return {
+		version = AAD.version,
+		gate = gate(d),
+		active = active(d) and true or false,
+		score = s and s.score or nil,
+		zone = s and s.zone or nil,
+		components = s and s.components or nil,
+		-- A copy. CT.multipliers() hands back the shared NEUTRAL constant on
+		-- every inactive path (levers.lua:12-15) and the diagnostic report is
+		-- not allowed to be the thing that corrupts it.
+		multipliers = {
+			force = m.force,
+			force_pool = m.force_pool,
+			sustain = m.sustain,
+			break_len = m.break_len,
+		},
+		last_tick_t = CT._last_tick_t,
+		budget_overruns = d and d.budget and d.budget.overruns or 0,
+		strength = d and d.config.get("strength") or nil,
+		band_lo = d and d.config.get("band_lo") or nil,
+		band_hi = d and d.config.get("band_hi") or nil,
+	}
+end
+
 function CT.notify_assault_begin()
 	local d = CT._d
 

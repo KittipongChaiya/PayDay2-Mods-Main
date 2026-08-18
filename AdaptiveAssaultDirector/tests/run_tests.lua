@@ -28,6 +28,8 @@ local files = {
 	"test_hooks.lua",
 	"test_load_smoke.lua", "test_no_globals.lua",
 	"test_menu_coverage.lua",
+	"test_design_laws.lua",
+	"test_selftest.lua",
 	"test_integration.lua",
 }
 

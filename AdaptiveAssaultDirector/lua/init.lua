@@ -25,5 +25,6 @@ dofile(root .. "lua/director/levers.lua")
 dofile(root .. "lua/director/snapshot.lua")
 dofile(root .. "lua/runtime/controller.lua")
 dofile(root .. "lua/runtime/hooks.lua")
+dofile(root .. "lua/selftest.lua")
 
 AAD.log.set_level(AAD.config.get("log_level"))

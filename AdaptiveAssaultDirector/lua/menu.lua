@@ -28,12 +28,24 @@ function MENU.apply_band(index)
 	AAD.config.set("band_hi", p.hi)
 end
 
-MENU._settings = { enabled = true, strength = 0.7, band = 2 }
+-- Menu order is the config order; index 2 must stay the config default, or
+-- opening the page for the first time would silently change the log level.
+MENU.LOG_LEVELS = { "debug", "info", "warn", "off" }
+
+function MENU.apply_log_level(index)
+	local name = MENU.LOG_LEVELS[index] or AAD.config.defaults.log_level
+
+	AAD.config.set("log_level", name)
+	AAD.log.set_level(name)
+end
+
+MENU._settings = { enabled = true, strength = 0.7, band = 2, log_level = 2 }
 
 function MENU.apply_settings(s)
 	AAD.config.set("enabled", s.enabled and true or false)
 	AAD.config.set("strength", type(s.strength) == "number" and s.strength or 0.7)
 	MENU.apply_band(s.band or 2)
+	MENU.apply_log_level(s.log_level or 2)
 end
 
 local function settings_path()
@@ -96,6 +108,18 @@ if _G.Hooks and _G.MenuHelper then
 			MENU._settings.band = item:value()
 			MENU.apply_band(MENU._settings.band)
 			MENU.save()
+		end
+
+		MenuCallbackHandler.aad_set_log_level = function(self, item)
+			MENU._settings.log_level = item:value()
+			MENU.apply_log_level(MENU._settings.log_level)
+			MENU.save()
+		end
+
+		-- Writes the report to the SuperBLT log, which is where a player can
+		-- actually copy it out of; there is no in-game text surface to put it on.
+		MenuCallbackHandler.aad_run_diagnostic = function(self, item)
+			AAD.selftest.report()
 		end
 
 		MenuCallbackHandler.aad_menu_closed = function(self)

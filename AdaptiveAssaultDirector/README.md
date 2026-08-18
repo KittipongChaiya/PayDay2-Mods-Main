@@ -29,6 +29,32 @@ Mod Options -> Adaptive Assault Director:
   sustain x0.6-1.5, breaks x0.6-1.6).
 - **Tension band** -- how much swing in crew performance is tolerated before
   the director starts adapting.
+- **Log detail** -- how much goes to the SuperBLT log. Debug records every
+  adjusted number; Info (the default) writes one line per assault.
+- **Write diagnostic report** -- see below.
+
+## Working out what it is doing
+
+The director is deliberately invisible, which makes "it doesn't seem to be
+doing anything" impossible to tell apart from "it is correctly staying out of
+the way". The diagnostic report is the answer: press **Write diagnostic
+report** in Mod Options, at any time including mid-heist, and the SuperBLT log
+gets the director's live state.
+
+    ---- Adaptive Assault Director v0.1.0 ----
+    status      : running and adapting
+    tension     : score 0.85   zone low   band [0.40, 0.60]
+    pressure    : downs 0.00  custody 0.00  health 0.00  dominance 1.00  -> 0.15
+    multipliers : force x1.13   pool x1.17   sustain x1.22   break x0.83
+    strength    : 0.70
+    last tick   : 150.0   budget overruns: 0
+
+`status` names the specific reason when nothing is happening -- switched off,
+no heist, you are a client, or stood down after unexpected engine state.
+`pressure` is the four signals behind the score, so a score that looks wrong
+can be traced to the signal that caused it. `multipliers` are read from the
+same place the hooks read them, so the report cannot disagree with what the
+game was handed.
 
 ## Requirements
 
@@ -56,3 +82,11 @@ Headless test suite (no game needed), from this directory:
 
     python tests/run.py            # needs: pip install lupa
     python tests/run.py tension    # only test FILES whose name contains "tension"
+
+`tests/test_design_laws.lua` is the net under the tuning constants. Those
+constants are meant to move; the laws are the properties that must survive any
+value they take -- strength 0 is exactly vanilla, the response direction never
+inverts, response depth is monotone, the bounds are absolute, and the shared
+`NEUTRAL` table is never written through. Each law sweeps the whole input space
+rather than sampling. If a law fails after a tuning edit, the constant is
+wrong, not the law.

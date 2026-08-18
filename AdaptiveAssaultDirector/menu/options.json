@@ -39,6 +39,28 @@
 			],
 			"value": "band",
 			"default_value": 2
+		},
+		{
+			"type": "multiple_choice",
+			"id": "log_level",
+			"title": "aad_set_log_level",
+			"description": "aad_set_log_level_desc",
+			"callback": "aad_set_log_level",
+			"items": [
+				"aad_log_debug",
+				"aad_log_info",
+				"aad_log_warn",
+				"aad_log_off"
+			],
+			"value": "log_level",
+			"default_value": 2
+		},
+		{
+			"type": "button",
+			"id": "diagnostic",
+			"title": "aad_run_diagnostic",
+			"description": "aad_run_diagnostic_desc",
+			"callback": "aad_run_diagnostic"
 		}
 	]
 }

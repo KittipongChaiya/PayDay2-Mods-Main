@@ -10,7 +10,7 @@ T.test("smoke: init.lua loads every module via dofile in a game-like env", funct
 	dofile(mock._root .. "/lua/init.lua")
 	local AAD = _G.AdaptiveAssaultDirector
 	for _, mod in ipairs({ "util", "log", "config", "budget", "session",
-		"tension", "levers", "snapshot", "controller", "hooks" }) do
+		"tension", "levers", "snapshot", "controller", "hooks", "selftest" }) do
 		T.truthy(AAD[mod], "module missing after init: " .. mod)
 	end
 	T.eq(AAD.version, "0.1.0")

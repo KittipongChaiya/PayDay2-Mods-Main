@@ -18,6 +18,7 @@ function TN.new()
 		kill_rate = 0,
 		kills_seen = nil,
 		players_peak = 0,
+		components = { downs = 0, custody = 0, health = 0, dominance = 0, pressure = 0.5 },
 	}
 end
 
@@ -70,6 +71,17 @@ function TN.update(state, signals, dt, config)
 		+ config.get("w_custody") * p_custody
 		+ config.get("w_health") * p_health
 		- config.get("w_dominance") * dominance, 0, 1)
+
+	-- Recorded, not recomputed later: the diagnostic report shows exactly the
+	-- numbers this tick actually used. A fresh table each update, so the state
+	-- copy above never aliases a previous tick's components.
+	s.components = {
+		downs = p_downs,
+		custody = p_custody,
+		health = p_health,
+		dominance = dominance,
+		pressure = pressure,
+	}
 
 	-- Asymmetric time-based EMA: react fast to things getting worse, slowly
 	-- to things getting better.

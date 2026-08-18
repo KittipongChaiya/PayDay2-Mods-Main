@@ -42,3 +42,45 @@ T.test("menu: band presets are complete and ordered narrow/default/wide", functi
 	MENU.apply_band(3)
 	T.near(_G.AdaptiveAssaultDirector.config.get("band_hi"), 0.70)
 end)
+
+T.test("menu: the diagnostic and log-level controls are wired", function()
+	local src = io.open(mock._root .. "/menu/options.json", "r"):read("*a")
+	T.truthy(src:find('"id": "log_level"', 1, true), "no log_level item")
+	T.truthy(src:find('"aad_set_log_level"', 1, true), "no log_level callback")
+	T.truthy(src:find('"value": "log_level"', 1, true), "log_level not bound to the settings key")
+	T.truthy(src:find('"aad_run_diagnostic"', 1, true), "no diagnostic button callback")
+end)
+
+T.test("menu: log levels are ordered debug/info/warn/off and apply through", function()
+	mock.fresh_aad()
+	mock.load_all({ "core/util.lua", "core/log.lua", "config.lua" })
+	mock.load("menu.lua")
+	local AAD = _G.AdaptiveAssaultDirector
+	local MENU = AAD.menu
+	T.eq(#MENU.LOG_LEVELS, 4)
+	T.eq(MENU.LOG_LEVELS[1], "debug")
+	T.eq(MENU.LOG_LEVELS[2], "info")
+	T.eq(MENU.LOG_LEVELS[3], "warn")
+	T.eq(MENU.LOG_LEVELS[4], "off")
+	-- The default settings index must name the config default, or the menu
+	-- silently changes the log level the first time it is opened.
+	T.eq(MENU.LOG_LEVELS[MENU._settings.log_level], AAD.config.defaults.log_level)
+	MENU.apply_log_level(1)
+	T.eq(AAD.config.get("log_level"), "debug")
+	MENU.apply_log_level(4)
+	T.eq(AAD.config.get("log_level"), "off")
+	-- An out-of-range index must fall back rather than blank the level.
+	MENU.apply_log_level(99)
+	T.eq(AAD.config.get("log_level"), AAD.config.defaults.log_level)
+end)
+
+T.test("menu: apply_settings carries the log level as well as band and strength", function()
+	mock.fresh_aad()
+	mock.load_all({ "core/util.lua", "core/log.lua", "config.lua" })
+	mock.load("menu.lua")
+	local AAD = _G.AdaptiveAssaultDirector
+	AAD.menu.apply_settings({ enabled = true, strength = 0.5, band = 1, log_level = 3 })
+	T.eq(AAD.config.get("log_level"), "warn")
+	T.near(AAD.config.get("band_lo"), 0.45)
+	T.near(AAD.config.get("strength"), 0.5)
+end)

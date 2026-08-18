@@ -93,6 +93,18 @@ function HK.install(env)
 		end
 
 		scale_pool(self, m.force_pool)
+
+		-- One line per assault at info level, so a normal session leaves a
+		-- readable trail without the player having to turn anything on. Only
+		-- while actually adapting: for a client this would otherwise repeat
+		-- forever, and install already reported that case once.
+		local d = AAD.controller.diagnostics()
+
+		if d.active then
+			AAD.log.info(string.format(
+				"assault: tension %.2f (%s) -> force x%.2f  pool x%.2f  sustain x%.2f  break x%.2f",
+				d.score or 0, tostring(d.zone), m.force, m.force_pool, m.sustain, m.break_len))
+		end
 	end)
 
 	Hooks:PostHook(Besiege, "_upd_assault_task", "aad_upd_assault", function(self)
