@@ -1,0 +1,19 @@
+{
+	"name": "Objective Intelligence Highlight",
+	"description": "Highlights the mission objects that actually matter, right now, in colours that tell you what they are. Collectible items (keycards, planks, thermite, crowbars, saw blades, mission equipment) get one colour; the objective targets the heist has actually selected -- the correct computer, fuse box, engine, ingredient, valve, door, safe, switch or escape point -- get another, split into current objective, advances-the-heist, optional and escape. It does not highlight every candidate: the target set is read from live interaction state and from generic mission-script analysis, so only what the heist has genuinely made valid is shown, and upcoming objectives stay hidden until the game exposes them. Works on vanilla and DLC heists with no per-heist data. Purely client-side and purely visual: no network traffic, no gameplay, achievement or save-game effect, and it extends the base game's own contour and waypoint systems rather than replacing them.",
+	"author": "Claude",
+	"contact": "",
+	"version": "1.0.4",
+	"blt_version": 2,
+	"priority": 10,
+	"hooks": [
+		{
+			"hook_id": "lib/setups/gamesetup",
+			"script_path": "lua/boot.lua"
+		},
+		{
+			"hook_id": "lib/managers/menumanager",
+			"script_path": "lua/menu.lua"
+		}
+	]
+}

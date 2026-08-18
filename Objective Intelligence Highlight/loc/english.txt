@@ -1,0 +1,54 @@
+{
+	"oih_menu_title": "Objective Intelligence Highlight",
+	"oih_menu_desc": "Highlights the mission objects that actually matter right now, in colours that tell you what they are.",
+
+	"oih_enabled_title": "Enable Objective Intelligence Highlight",
+	"oih_enabled_desc": "Master switch. When off, every outline and marker this mod added is removed and nothing is tracked.",
+
+	"oih_highlight_collectibles_title": "Highlight Collectible Items",
+	"oih_highlight_collectibles_desc": "Outline things you pick up and carry: keycards, planks, thermite, crowbars, saw blades, mission equipment.",
+
+	"oih_highlight_objectives_title": "Highlight Objective Targets",
+	"oih_highlight_objectives_desc": "Outline the objects the heist actually wants you to use: the right computer, fuse box, valve, door, engine or escape point.",
+
+	"oih_highlight_body_bags_title": "Highlight Body Bags",
+	"oih_highlight_body_bags_desc": "Bodies and hostages are carryables like any loot bag. Off by default so they don't compete with the loot for attention.",
+
+	"oih_highlight_dropped_bags_title": "Highlight Bags Players Dropped",
+	"oih_highlight_dropped_bags_desc": "A bag somebody has already thrown down is one that has been found and moved. Off by default; turn it on to find a bag you left behind.",
+
+	"oih_show_completed_title": "Keep Showing Finished Targets",
+	"oih_show_completed_desc": "Leave a dimmed highlight on objects you have already used. Off by default so finished work stops competing for attention.",
+
+	"oih_reveal_unexposed_title": "Reveal Upcoming Objectives (Spoilers)",
+	"oih_reveal_unexposed_desc": "Show objective targets before the heist has legitimately exposed them. This spoils what happens next; off by default.",
+
+	"oih_use_waypoint_fallback_title": "Marker For Un-Outlinable Targets",
+	"oih_use_waypoint_fallback_desc": "Some mission interactions have no visible geometry to outline. Show a HUD marker in the same category colour instead.",
+
+	"oih_waypoint_limit_title": "Maximum Markers",
+	"oih_waypoint_limit_desc": "How many HUD markers may be shown at once. The nearest are kept. Outlines are never limited by this.",
+
+	"oih_preserve_selection_color_title": "Keep Vanilla Aim Feedback",
+	"oih_preserve_selection_color_desc": "Flash a highlighted object white while you are aiming at it, the way the base game does. Off keeps its category colour at all times.",
+
+	"oih_palette_desc": "Colour: 1 Yellow, 2 Cyan, 3 Violet, 4 Green, 5 Red, 6 Orange, 7 White, 8 Grey. For a colour that is not on this list, edit the settings file.",
+	"oih_palette_collectible_title": "Colour: Collectible Items",
+	"oih_palette_primary_title": "Colour: Current Objective",
+	"oih_palette_secondary_title": "Colour: Advances The Heist",
+	"oih_palette_optional_title": "Colour: Optional / Payout",
+	"oih_palette_escape_title": "Colour: Escape",
+	"oih_palette_completed_title": "Colour: Finished",
+
+	"oih_log_level_title": "Log Detail",
+	"oih_log_level_desc": "0 silent, 1 errors, 2 warnings, 3 info, 4 debug, 5 trace. Raise this before reporting a problem.",
+
+	"oih_debug_report_title": "Log Unresolved Interactions",
+	"oih_debug_report_desc": "Record mission interactions the generic analysis could not classify. Useful when writing an adapter for an awkward heist.",
+
+	"oih_report_title": "Print Diagnostic Report",
+	"oih_report_desc": "Write the current tracking state to the log: mission graph size, tracked targets, and anything left unresolved.",
+
+	"oih_reset_title": "Reset To Defaults",
+	"oih_reset_desc": "Restore every setting on this page to its default value."
+}

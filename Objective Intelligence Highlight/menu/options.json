@@ -1,0 +1,236 @@
+{
+	"menu_id": "objective_intelligence_highlight_options",
+	"parent_menu_id": "blt_options",
+	"title": "oih_menu_title",
+	"description": "oih_menu_desc",
+	"items": [
+		{
+			"type": "toggle",
+			"id": "oih_enabled",
+			"title": "oih_enabled_title",
+			"description": "oih_enabled_desc",
+			"callback": "oih_set_enabled",
+			"value": "enabled",
+			"default": true
+		},
+		{
+			"type": "divider",
+			"id": "oih_div_what",
+			"size": 16
+		},
+		{
+			"type": "toggle",
+			"id": "oih_highlight_collectibles",
+			"title": "oih_highlight_collectibles_title",
+			"description": "oih_highlight_collectibles_desc",
+			"callback": "oih_set_highlight_collectibles",
+			"value": "highlight_collectibles",
+			"default": true
+		},
+		{
+			"type": "toggle",
+			"id": "oih_highlight_objectives",
+			"title": "oih_highlight_objectives_title",
+			"description": "oih_highlight_objectives_desc",
+			"callback": "oih_set_highlight_objectives",
+			"value": "highlight_objectives",
+			"default": true
+		},
+		{
+			"type": "toggle",
+			"id": "oih_highlight_body_bags",
+			"title": "oih_highlight_body_bags_title",
+			"description": "oih_highlight_body_bags_desc",
+			"callback": "oih_set_highlight_body_bags",
+			"value": "highlight_body_bags",
+			"default": false
+		},
+		{
+			"type": "toggle",
+			"id": "oih_highlight_dropped_bags",
+			"title": "oih_highlight_dropped_bags_title",
+			"description": "oih_highlight_dropped_bags_desc",
+			"callback": "oih_set_highlight_dropped_bags",
+			"value": "highlight_dropped_bags",
+			"default": false
+		},
+		{
+			"type": "toggle",
+			"id": "oih_show_completed",
+			"title": "oih_show_completed_title",
+			"description": "oih_show_completed_desc",
+			"callback": "oih_set_show_completed",
+			"value": "show_completed",
+			"default": false
+		},
+		{
+			"type": "toggle",
+			"id": "oih_reveal_unexposed",
+			"title": "oih_reveal_unexposed_title",
+			"description": "oih_reveal_unexposed_desc",
+			"callback": "oih_set_reveal_unexposed",
+			"value": "reveal_unexposed",
+			"default": false
+		},
+		{
+			"type": "divider",
+			"id": "oih_div_presentation",
+			"size": 16
+		},
+		{
+			"type": "toggle",
+			"id": "oih_use_waypoint_fallback",
+			"title": "oih_use_waypoint_fallback_title",
+			"description": "oih_use_waypoint_fallback_desc",
+			"callback": "oih_set_use_waypoint_fallback",
+			"value": "use_waypoint_fallback",
+			"default": true
+		},
+		{
+			"type": "slider",
+			"id": "oih_waypoint_limit",
+			"title": "oih_waypoint_limit_title",
+			"description": "oih_waypoint_limit_desc",
+			"callback": "oih_set_waypoint_limit",
+			"value": "waypoint_limit",
+			"min": 0,
+			"max": 32,
+			"step": 1,
+			"show_value": true,
+			"default": 6
+		},
+		{
+			"type": "toggle",
+			"id": "oih_preserve_selection_color",
+			"title": "oih_preserve_selection_color_title",
+			"description": "oih_preserve_selection_color_desc",
+			"callback": "oih_set_preserve_selection_color",
+			"value": "preserve_selection_color",
+			"default": true
+		},
+		{
+			"type": "divider",
+			"id": "oih_div_colors",
+			"size": 16
+		},
+		{
+			"type": "slider",
+			"id": "oih_palette_collectible",
+			"title": "oih_palette_collectible_title",
+			"description": "oih_palette_desc",
+			"callback": "oih_set_palette_collectible",
+			"value": "palette_collectible",
+			"min": 1,
+			"max": 8,
+			"step": 1,
+			"show_value": true,
+			"default": 2
+		},
+		{
+			"type": "slider",
+			"id": "oih_palette_primary",
+			"title": "oih_palette_primary_title",
+			"description": "oih_palette_desc",
+			"callback": "oih_set_palette_primary",
+			"value": "palette_primary",
+			"min": 1,
+			"max": 8,
+			"step": 1,
+			"show_value": true,
+			"default": 1
+		},
+		{
+			"type": "slider",
+			"id": "oih_palette_secondary",
+			"title": "oih_palette_secondary_title",
+			"description": "oih_palette_desc",
+			"callback": "oih_set_palette_secondary",
+			"value": "palette_secondary",
+			"min": 1,
+			"max": 8,
+			"step": 1,
+			"show_value": true,
+			"default": 3
+		},
+		{
+			"type": "slider",
+			"id": "oih_palette_optional",
+			"title": "oih_palette_optional_title",
+			"description": "oih_palette_desc",
+			"callback": "oih_set_palette_optional",
+			"value": "palette_optional",
+			"min": 1,
+			"max": 8,
+			"step": 1,
+			"show_value": true,
+			"default": 4
+		},
+		{
+			"type": "slider",
+			"id": "oih_palette_escape",
+			"title": "oih_palette_escape_title",
+			"description": "oih_palette_desc",
+			"callback": "oih_set_palette_escape",
+			"value": "palette_escape",
+			"min": 1,
+			"max": 8,
+			"step": 1,
+			"show_value": true,
+			"default": 5
+		},
+		{
+			"type": "slider",
+			"id": "oih_palette_completed",
+			"title": "oih_palette_completed_title",
+			"description": "oih_palette_desc",
+			"callback": "oih_set_palette_completed",
+			"value": "palette_completed",
+			"min": 1,
+			"max": 8,
+			"step": 1,
+			"show_value": true,
+			"default": 8
+		},
+		{
+			"type": "divider",
+			"id": "oih_div_diagnostics",
+			"size": 16
+		},
+		{
+			"type": "slider",
+			"id": "oih_log_level",
+			"title": "oih_log_level_title",
+			"description": "oih_log_level_desc",
+			"callback": "oih_set_log_level",
+			"value": "log_level",
+			"min": 0,
+			"max": 5,
+			"step": 1,
+			"show_value": true,
+			"default": 2
+		},
+		{
+			"type": "toggle",
+			"id": "oih_debug_report",
+			"title": "oih_debug_report_title",
+			"description": "oih_debug_report_desc",
+			"callback": "oih_set_debug_report",
+			"value": "debug_report",
+			"default": false
+		},
+		{
+			"type": "button",
+			"id": "oih_report_button",
+			"title": "oih_report_title",
+			"description": "oih_report_desc",
+			"callback": "oih_report"
+		},
+		{
+			"type": "button",
+			"id": "oih_reset_button",
+			"title": "oih_reset_title",
+			"description": "oih_reset_desc",
+			"callback": "oih_reset_defaults"
+		}
+	]
+}
