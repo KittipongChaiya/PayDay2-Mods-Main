@@ -11,7 +11,7 @@ _G.EnhancedStealthAI = _G.EnhancedStealthAI or {}
 
 local ESAI = _G.EnhancedStealthAI
 
-ESAI.VERSION = "1.0.0"
+ESAI.VERSION = "1.0.1"
 ESAI.LOG_PREFIX = "[EnhancedStealthAI]"
 
 -- ModPath is provided by SuperBLT while a hook script runs. The test harness

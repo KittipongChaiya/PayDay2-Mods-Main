@@ -3,7 +3,7 @@
 	"description" : "Security staff follow up on evidence they actually witnessed. Guards who half-see something walk to where the evidence was -- never to where you are. Vanilla+ / Tactical / Hardcore profiles scale the quality of the security response, not the sharpness of its eyes.",
 	"author" : "KittipongChaiya",
 	"contact" : "",
-	"version" : "1.0.0",
+	"version" : "1.0.1",
 	"blt_version" : 2,
 	"priority" : 0,
 	"hooks" : [

@@ -138,6 +138,44 @@ function Config:profile_id()
 	return self:get("profile")
 end
 
+-- The value table SuperBLT resolves each menu item against. MenuHelper looks an
+-- item up as `data_table[item.value]`, so the keys here are setting names, matching
+-- the "value" fields in menu/enhanced_stealth_ai.json.
+--
+-- Live rather than a snapshot: MenuHelper reads this inside a deferred hook
+-- closure, not at the call that hands it over, so a copy taken when the menu is
+-- registered can be read back after the settings have moved on.
+--
+-- The two multiple_choice settings are stored as names but exchanged with the menu
+-- as 1-based indices, so they are converted here -- off the same tables the rest of
+-- the mod uses, never a second copy of the ordering.
+function Config:menu_view()
+	local this = self
+
+	return setmetatable({}, {
+		__index = function(_, key)
+			-- SuperBLT reads item.value for every item before it branches on type,
+			-- so a divider indexes this with nil. Must not raise: the populate
+			-- closure would die and take the whole options menu with it.
+			if key == nil or Config.SCHEMA[key] == nil then
+				return nil
+			end
+
+			if key == "profile" then
+				return Profiles.index_of(this:get("profile"))
+			end
+
+			if key == "log_level" then
+				local level = Log.LEVELS[this:get("log_level")]
+
+				return level and level + 1 or nil
+			end
+
+			return this:get(key)
+		end
+	})
+end
+
 function Config:profile()
 	return Profiles.get(self:get("profile")) or Profiles.get(Config.DEFAULTS.profile)
 end

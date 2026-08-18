@@ -16,7 +16,8 @@
 				"esai_profile_tactical",
 				"esai_profile_hardcore"
 			],
-			"value" : 1,
+			"value" : "profile",
+			"default_value" : 1,
 			"priority" : 100
 		},
 		{
@@ -25,7 +26,8 @@
 			"title" : "esai_camera_title",
 			"description" : "esai_camera_desc",
 			"callback" : "ESAI_set_camera_handoff",
-			"value" : true,
+			"value" : "enable_e5_camera_handoff",
+			"default_value" : true,
 			"priority" : 90
 		},
 		{
@@ -34,7 +36,8 @@
 			"title" : "esai_checkin_title",
 			"description" : "esai_checkin_desc",
 			"callback" : "ESAI_set_missed_checkin",
-			"value" : false,
+			"value" : "enable_x1_missed_checkin",
+			"default_value" : false,
 			"priority" : 80
 		},
 		{
@@ -55,7 +58,8 @@
 				"esai_log_info",
 				"esai_log_debug"
 			],
-			"value" : 2,
+			"value" : "log_level",
+			"default_value" : 2,
 			"priority" : 60
 		}
 	]

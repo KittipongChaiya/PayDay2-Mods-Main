@@ -88,7 +88,8 @@ local suites = {
 	"test_board",
 	"test_dispatch",
 	"test_lost_contact",
-	"test_camera_handoff"
+	"test_camera_handoff",
+	"test_menu_binding"
 }
 
 for _, name in ipairs(suites) do
