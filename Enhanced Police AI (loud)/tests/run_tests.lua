@@ -47,6 +47,7 @@ local files = {
 	"test_boundary.lua",
 	"test_determinism.lua",
 	"test_menu_coverage.lua",
+	"test_menu_binding.lua",
 	"test_version.lua",
 	"test_no_globals.lua",
 	"test_selftest.lua",

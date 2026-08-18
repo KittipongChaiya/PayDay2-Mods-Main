@@ -16,7 +16,7 @@ end
 _G.EnhancedPoliceAI = _G.EnhancedPoliceAI or {}
 local EPA = _G.EnhancedPoliceAI
 
-EPA.VERSION = "1.0.0"
+EPA.VERSION = "1.0.1"
 -- Captured from whichever hook loaded us first.
 EPA.mod_path = EPA.mod_path or _G.ModPath
 

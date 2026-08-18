@@ -4,6 +4,53 @@ All notable changes to Enhanced Police AI (Loud) are recorded here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [semantic versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.0.1
+
+### Fixed
+
+- **Settings did not survive leaving or entering a heist.** `menu/options.json`
+  had SuperBLT's two value fields the wrong way round. In that schema `value` is
+  the *key* to read from the data table handed to `MenuHelper:LoadFromJsonFile`
+  and `default_value` is the literal fallback; the menu instead put the literal
+  in `value` and declared no `default_value` at all. SuperBLT's lookup
+  (`data_table[item.value]`) therefore never matched, and **every** option was
+  built with a value of `nil`.
+
+  PAYDAY 2 re-execs the whole Lua state on each setup change
+  (`coresetup.lua:490` — only `Global` survives), so the mod is torn down and the
+  menu repopulated on every lobby↔heist transition. Each transition rebuilt the
+  options with no values, which is what read as "the settings disappeared".
+
+  The saved file and the persistence code were never at fault. The damage came
+  from the menu also being the *write* path: adjusting an option that had been
+  built with `nil` wrote that value back through `config.set` and persisted it,
+  overwriting good settings. Anyone who re-adjusted their options in-game should
+  set them once more after updating; they will stick from then on.
+
+- A failed settings write is now reported unconditionally instead of at `warn`,
+  which `log_level = off` (the default) discarded. Settings that cannot be
+  written looked identical to settings that simply did not stick.
+
+### Changed
+
+- The menu's value table is now a live view over the settings
+  (`config.menu_view`) rather than a snapshot. SuperBLT reads that table inside a
+  deferred hook closure, so a snapshot taken when the menu is registered can be
+  read back after the values have moved on.
+- The menu no longer keeps its own list of which settings are multiple-choice; it
+  reads that from the settings spec, so a new one cannot be left behind.
+
+### Tests
+
+- `test_menu_binding.lua` — replays SuperBLT's own item-resolution loop verbatim
+  against `menu/options.json`, and asserts settings survive a simulated state
+  re-exec. The previous suite only checked that each setting *appeared* in the
+  menu, never that it was *bound* to it, which is why 283 green tests shipped a
+  menu wired to nothing.
+- `test_load_smoke.lua` now parses every hook script `mod.txt` declares. The
+  three SuperBLT entry points are the only Lua files `init.lua` does not list, so
+  nothing had ever syntax-checked them.
+
 ## 1.0.0
 
 First working version. An earlier build carrying this number was never released:

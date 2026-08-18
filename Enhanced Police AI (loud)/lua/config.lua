@@ -142,6 +142,31 @@ function C.defaults()
 	return out
 end
 
+-- The value table SuperBLT reads when it builds the options menu. MenuHelper looks
+-- each item up as `data_table[item.value]`, where the item's "value" field is the
+-- KEY name -- so the keys here are setting ids, matching menu/options.json.
+--
+-- Two reasons this is a live view rather than a copy:
+--
+--   * a multiple_choice exchanges 1-based indices while an enum is stored as its
+--     name, so enums are converted on the way out. Which settings those are is read
+--     from the spec, never restated, so a new enum cannot be left behind;
+--   * MenuHelper reads the table inside a deferred hook closure, not at the call
+--     that hands it over, so a snapshot can be read back after the values have
+--     moved on. __index resolves against C.values at the moment BLT actually asks.
+function C.menu_view()
+	return setmetatable({}, {
+		__index = function(_, key)
+			local entry = C.spec[key]
+			if not entry then return nil end
+			if entry.kind == "enum" then
+				return U.index_of(entry.values, C.values[key]) or 1
+			end
+			return C.values[key]
+		end,
+	})
+end
+
 function C.reset()
 	C.values = C.defaults()
 	EPA.log:set_level(C.values.log_level)
@@ -198,13 +223,19 @@ end
 
 function C.save()
 	if not next(C.values) then C.reset() end
-	local fh = io.open(C.save_file(), "w")
+	local path = C.save_file()
+	local fh = io.open(path, "w")
 	if not fh then
-		EPA.log:warn("could not open the settings file for writing")
+		EPA.log:alert("could not open '%s' for writing -- settings will NOT persist", tostring(path))
 		return false
 	end
-	fh:write(encode(C.values))
+
+	local ok = pcall(function() fh:write(encode(C.values)) end)
 	fh:close()
+	if not ok then
+		EPA.log:alert("could not write '%s' -- settings will NOT persist", tostring(path))
+		return false
+	end
 	return true
 end
 

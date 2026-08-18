@@ -43,8 +43,7 @@ function L:name_of_level()
 	return "off"
 end
 
-local function emit(level, prefix, fmt, ...)
-	if level > L.level then return end
+local function write(prefix, fmt, ...)
 	local sink = rawget(_G, "log")
 	if type(sink) ~= "function" then return end
 	local ok, line = pcall(string.format, tostring(fmt), ...)
@@ -52,9 +51,20 @@ local function emit(level, prefix, fmt, ...)
 	sink("[EPA] " .. prefix .. line)
 end
 
+local function emit(level, prefix, fmt, ...)
+	if level > L.level then return end
+	write(prefix, fmt, ...)
+end
+
 function L:err(fmt, ...) emit(self.LEVEL.error, "ERROR: ", fmt, ...) end
 function L:warn(fmt, ...) emit(self.LEVEL.warn, "WARN: ", fmt, ...) end
 function L:info(fmt, ...) emit(self.LEVEL.info, "", fmt, ...) end
 function L:debug(fmt, ...) emit(self.LEVEL.debug, "debug: ", fmt, ...) end
+
+-- Bypasses the level gate. Reserved for a failure the user must be told about even
+-- with logging off, because the symptom alone does not identify it: settings that
+-- cannot be written look exactly like settings that simply did not stick. Not for
+-- the hook path -- nothing on the assault cycle may log unconditionally.
+function L:alert(fmt, ...) write("ALERT: ", fmt, ...) end
 
 return L

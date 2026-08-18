@@ -52,6 +52,26 @@ T.test("a module that fails to load is survivable, not fatal", function()
 	T.truthy(EPA.util, "the modules after the failure still loaded")
 end)
 
+-- The three files mod.txt names as hook scripts are the only ones init.lua does not
+-- list, so nothing else in the suite ever parses them. A syntax error in one is not
+-- survivable the way a bad module is: SuperBLT logs it and the entry point is simply
+-- gone -- silently costing the options menu, or the AI director hooks. Parsed here,
+-- never executed: each one calls dofile(ModPath .. ...) at load and needs the game.
+T.test("every SuperBLT entry point named by mod.txt parses", function()
+	local manifest = io.open(root .. "/mod.txt", "r")
+	T.truthy(manifest, "mod.txt is readable")
+	local body = manifest:read("*a")
+	manifest:close()
+
+	local found = 0
+	for path in body:gmatch('"script_path"%s*:%s*"([^"]+)"') do
+		found = found + 1
+		local chunk, err = loadfile(root .. "/" .. path)
+		T.truthy(chunk, "entry point '" .. path .. "' does not parse: " .. tostring(err))
+	end
+	T.truthy(found > 0, "mod.txt declares at least one hook script")
+end)
+
 T.test("the mod exposes its public entry points", function()
 	mock.fresh_epa()
 	mock.install_engine()

@@ -18,12 +18,15 @@ if not EPA then return end
 local C = EPA.config
 local U = EPA.util
 
--- The two multiple_choice settings are stored as strings but exchanged with the
--- menu as 1-based indices, so both directions are converted explicitly.
-local CHOICES = {
-	preset = C.PRESET_NAMES,
-	log_level = C.LOG_LEVELS,
-}
+-- The multiple_choice settings are stored as strings but exchanged with the menu as
+-- 1-based indices, so both directions are converted explicitly. Which settings
+-- those are is read from the spec rather than restated here: a menu that keeps its
+-- own copy of what the settings are is exactly how this file broke before.
+local function choice_names(id)
+	local entry = C.spec[id]
+	if entry and entry.kind == "enum" then return entry.values end
+	return nil
+end
 
 local function persist()
 	C.save()
@@ -48,7 +51,7 @@ end
 
 local function on_choice(_handler, item)
 	local id = U.call(item, "name")
-	local names = CHOICES[id]
+	local names = choice_names(id)
 	if not names then return end
 
 	local raw = U.call(item, "value")
@@ -65,17 +68,6 @@ local function on_choice(_handler, item)
 	persist()
 end
 
--- MenuHelper reads the value table by setting id, and expects an index for a
--- multiple_choice. The stored values are strings, so a view is built for it.
-local function menu_values()
-	local view = {}
-	for key, value in pairs(C.values) do view[key] = value end
-	for key, names in pairs(CHOICES) do
-		view[key] = U.index_of(names, C.values[key]) or 1
-	end
-	return view
-end
-
 if rawget(_G, "Hooks") then
 	Hooks:Add("MenuManagerInitialize", "EPA_MenuInit", function(menu_manager)
 		if not rawget(_G, "MenuHelper") then
@@ -88,7 +80,11 @@ if rawget(_G, "Hooks") then
 		MenuCallbackHandler.epa_choice = on_choice
 		MenuCallbackHandler.epa_menu_closed = function() persist() end
 
-		MenuHelper:LoadFromJsonFile(EPA.mod_path .. "menu/options.json", EPA, menu_values())
+		-- Third argument is the data table MenuHelper resolves each item's "value"
+		-- key against; menu/options.json names the setting there and carries the
+		-- spec default in "default_value". Getting those two the wrong way round is
+		-- how every item shipped bound to nil.
+		MenuHelper:LoadFromJsonFile(EPA.mod_path .. "menu/options.json", EPA, C.menu_view())
 	end)
 
 	-- Localization is registered separately so a missing file cannot stop the menu
