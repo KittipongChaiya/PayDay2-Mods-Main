@@ -1,0 +1,16 @@
+{
+	"aad_options": "Adaptive Assault Director",
+	"aad_menu_title": "Adaptive Assault Director",
+	"aad_menu_desc": "Assault pacing that adapts to how the crew is doing.",
+	"aad_set_enabled": "Enabled",
+	"aad_set_enabled_desc": "Master switch. Off restores pure vanilla pacing immediately.",
+	"aad_set_strength": "Adaptation strength",
+	"aad_set_strength_desc": "How far from vanilla the director may push assault force, sustain and break lengths. 0 is vanilla.",
+	"aad_set_band": "Tension band",
+	"aad_set_band_desc": "How much swing in crew performance the director tolerates before it starts adapting.",
+	"aad_band_narrow": "Narrow (reacts sooner)",
+	"aad_band_default": "Default",
+	"aad_band_wide": "Wide (reacts later)",
+	"aad_menu_closed": "aad_menu_closed",
+	"aad_toggle_enabled": "aad_toggle_enabled"
+}

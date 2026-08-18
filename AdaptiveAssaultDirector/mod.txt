@@ -1,0 +1,23 @@
+{
+	"name": "Adaptive Assault Director",
+	"description": "Rubber-bands loud assault pacing to how the crew is actually doing. A pure tension model reads downs, custody, health and kill rate on the host and keeps the session inside a tension band: when the crew is drowning, assaults arrive lighter, sustain shorter and breaks stretch; when the crew is dominating, waves come in harder, last longer and the breathers shrink. Every adapted number is a clamped multiplier on the value vanilla just computed -- five chaining SuperBLT hooks, no replaced functions, no changes to special spawns, squad tactics, health, damage or accuracy. Invisible in play, completely dormant for clients and outside loud, and any unexpected engine state makes it stand down until the next assault. Adaptation strength and band width are configurable in Mod Options.",
+	"author": "Claude",
+	"contact": "",
+	"version": "0.1.0",
+	"blt_version": 2,
+	"priority": 5,
+	"hooks": [
+		{
+			"hook_id": "lib/setups/gamesetup",
+			"script_path": "lua/boot.lua"
+		},
+		{
+			"hook_id": "lib/managers/menumanager",
+			"script_path": "lua/menu.lua"
+		},
+		{
+			"hook_id": "lib/managers/group_ai_states/groupaistatebesiege",
+			"script_path": "lua/install.lua"
+		}
+	]
+}
