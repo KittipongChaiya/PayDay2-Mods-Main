@@ -1,0 +1,62 @@
+{
+	"menu_id" : "esai_options",
+	"parent_menu_id" : "blt_options",
+	"title" : "esai_menu_title",
+	"description" : "esai_menu_desc",
+	"back_callback" : "ESAI_save",
+	"items" : [
+		{
+			"type" : "multiple_choice",
+			"id" : "profile",
+			"title" : "esai_profile_title",
+			"description" : "esai_profile_desc",
+			"callback" : "ESAI_set_profile",
+			"items" : [
+				"esai_profile_vanilla_plus",
+				"esai_profile_tactical",
+				"esai_profile_hardcore"
+			],
+			"value" : 1,
+			"priority" : 100
+		},
+		{
+			"type" : "toggle",
+			"id" : "enable_e5_camera_handoff",
+			"title" : "esai_camera_title",
+			"description" : "esai_camera_desc",
+			"callback" : "ESAI_set_camera_handoff",
+			"value" : true,
+			"priority" : 90
+		},
+		{
+			"type" : "toggle",
+			"id" : "enable_x1_missed_checkin",
+			"title" : "esai_checkin_title",
+			"description" : "esai_checkin_desc",
+			"callback" : "ESAI_set_missed_checkin",
+			"value" : false,
+			"priority" : 80
+		},
+		{
+			"type" : "divider",
+			"id" : "esai_div_1",
+			"size" : 16,
+			"priority" : 70
+		},
+		{
+			"type" : "multiple_choice",
+			"id" : "log_level",
+			"title" : "esai_log_title",
+			"description" : "esai_log_desc",
+			"callback" : "ESAI_set_log_level",
+			"items" : [
+				"esai_log_off",
+				"esai_log_warn",
+				"esai_log_info",
+				"esai_log_debug"
+			],
+			"value" : 2,
+			"priority" : 60
+		}
+	]
+}

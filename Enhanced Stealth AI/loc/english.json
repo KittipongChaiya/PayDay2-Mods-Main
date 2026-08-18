@@ -1,0 +1,25 @@
+{
+	"esai_menu_title" : "Enhanced Stealth AI",
+	"esai_menu_desc" : "Security staff follow up on evidence they actually witnessed.",
+
+	"esai_profile_title" : "Difficulty Profile",
+	"esai_profile_desc" : "Higher profiles improve how well security ORGANISES its response -- more kinds of evidence acted on, longer memory, faster dispatch, more simultaneous checks. Perception barely changes: across the whole range guards gain only +10% sight range and +6 degrees of cone.",
+
+	"esai_profile_vanilla_plus" : "Vanilla+",
+	"esai_profile_tactical" : "Tactical",
+	"esai_profile_hardcore" : "Hardcore",
+
+	"esai_camera_title" : "Camera Hand-off",
+	"esai_camera_desc" : "When a camera gets within one band of raising the alarm and then loses you, it hands off a single check to a nearby guard. Never triggers on faint or fleeting suspicion, and never triggers while a tape loop or ECM jammer is running. Available on Hardcore only; this switch can turn it off, not on.",
+
+	"esai_checkin_title" : "Missed Check-in (Experimental)",
+	"esai_checkin_desc" : "EXPERIMENTAL, OFF BY DEFAULT. A guard removed while still carrying an unanswered pager causes a check of the post they were assigned to. The game does not reliably distinguish a player-caused removal from a scripted one, so this can produce checks you did not earn. Enable at your own risk.",
+
+	"esai_log_title" : "Logging",
+	"esai_log_desc" : "Diagnostic output to the SuperBLT log. Leave on Warnings unless you are debugging.",
+
+	"esai_log_off" : "Off",
+	"esai_log_warn" : "Warnings",
+	"esai_log_info" : "Info",
+	"esai_log_debug" : "Debug"
+}

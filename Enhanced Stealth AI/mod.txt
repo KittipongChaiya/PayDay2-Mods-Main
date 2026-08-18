@@ -1,0 +1,31 @@
+{
+	"name" : "Enhanced Stealth AI",
+	"description" : "Security staff follow up on evidence they actually witnessed. Guards who half-see something walk to where the evidence was -- never to where you are. Vanilla+ / Tactical / Hardcore profiles scale the quality of the security response, not the sharpness of its eyes.",
+	"author" : "KittipongChaiya",
+	"contact" : "",
+	"version" : "1.0.0",
+	"blt_version" : 2,
+	"priority" : 0,
+	"hooks" : [
+		{
+			"hook_id" : "lib/units/enemies/cop/logics/coplogicidle",
+			"script_path" : "lua/hooks/coplogicidle.lua"
+		},
+		{
+			"hook_id" : "lib/units/enemies/cop/copbrain",
+			"script_path" : "lua/hooks/copbrain.lua"
+		},
+		{
+			"hook_id" : "lib/units/props/securitycamera",
+			"script_path" : "lua/hooks/securitycamera.lua"
+		},
+		{
+			"hook_id" : "lib/managers/group_ai_states/groupaistatebase",
+			"script_path" : "lua/hooks/groupaistate.lua"
+		},
+		{
+			"hook_id" : "lib/managers/menumanager",
+			"script_path" : "lua/menu.lua"
+		}
+	]
+}
